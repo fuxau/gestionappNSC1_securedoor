@@ -1,0 +1,99 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="Applicatio_de_gestion.MainPage"
+             Title="{Binding Title}">
+
+    <ScrollView>
+        <Grid Padding="20" RowSpacing="20">
+            <Grid.RowDefinitions>
+                <RowDefinition Height="Auto" />
+                <RowDefinition Height="Auto" />
+                <RowDefinition Height="Auto" />
+                <RowDefinition Height="*" />
+            </Grid.RowDefinitions>
+
+            <!-- En-tête -->
+            <Frame Grid.Row="0" BackgroundColor="#2196F3" HasShadow="True" CornerRadius="10">
+                <StackLayout Padding="20">
+                    <Label Text="Système de Gestion NFC" 
+                           FontSize="24" 
+                           FontAttributes="Bold" 
+                           TextColor="White" 
+                           HorizontalOptions="Center" />
+                    <Label Text="Tableau de Bord Principal" 
+                           FontSize="16" 
+                           TextColor="White" 
+                           HorizontalOptions="Center" />
+                </StackLayout>
+            </Frame>
+
+            <!-- Statistiques -->
+            <Grid Grid.Row="1" ColumnSpacing="10">
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="*" />
+                    <ColumnDefinition Width="*" />
+                </Grid.ColumnDefinitions>
+                <Grid.RowDefinitions>
+                    <RowDefinition Height="Auto" />
+                    <RowDefinition Height="Auto" />
+                </Grid.RowDefinitions>
+
+                <Frame Grid.Row="0" Grid.Column="0" BackgroundColor="#4CAF50" HasShadow="True" CornerRadius="8">
+                    <StackLayout Padding="15">
+                        <Label Text="{Binding TotalUsers}" FontSize="28" FontAttributes="Bold" TextColor="White" HorizontalOptions="Center" />
+                        <Label Text="Utilisateurs" FontSize="14" TextColor="White" HorizontalOptions="Center" />
+                    </StackLayout>
+                </Frame>
+
+                <Frame Grid.Row="0" Grid.Column="1" BackgroundColor="#FF9800" HasShadow="True" CornerRadius="8">
+                    <StackLayout Padding="15">
+                        <Label Text="{Binding ActiveCards}" FontSize="28" FontAttributes="Bold" TextColor="White" HorizontalOptions="Center" />
+                        <Label Text="Cartes Actives" FontSize="14" TextColor="White" HorizontalOptions="Center" />
+                    </StackLayout>
+                </Frame>
+
+                <Frame Grid.Row="1" Grid.Column="0" BackgroundColor="#F44336" HasShadow="True" CornerRadius="8">
+                    <StackLayout Padding="15">
+                        <Label Text="{Binding OpenDoors}" FontSize="28" FontAttributes="Bold" TextColor="White" HorizontalOptions="Center" />
+                        <Label Text="Portes Ouvertes" FontSize="14" TextColor="White" HorizontalOptions="Center" />
+                    </StackLayout>
+                </Frame>
+
+                <Frame Grid.Row="1" Grid.Column="1" BackgroundColor="#9C27B0" HasShadow="True" CornerRadius="8">
+                    <StackLayout Padding="15">
+                        <Label Text="{Binding TotalDoors}" FontSize="28" FontAttributes="Bold" TextColor="White" HorizontalOptions="Center" />
+                        <Label Text="Total Portes" FontSize="14" TextColor="White" HorizontalOptions="Center" />
+                    </StackLayout>
+                </Frame>
+            </Grid>
+
+            <!-- Menu de Navigation -->
+            <Label Grid.Row="2" Text="Actions Rapides" FontSize="18" FontAttributes="Bold" Margin="0,10,0,5" />
+            
+            <StackLayout Grid.Row="3" Spacing="15">
+                <Button Text="📱 Gestion des Cartes NFC" 
+                        BackgroundColor="#2196F3" 
+                        TextColor="White" 
+                        CornerRadius="8"
+                        HeightRequest="50"
+                        Command="{Binding NavigateToCardsCommand}" />
+                
+                <Button Text="🚪 État des Portes" 
+                        BackgroundColor="#4CAF50" 
+                        TextColor="White" 
+                        CornerRadius="8"
+                        HeightRequest="50"
+                        Command="{Binding NavigateToDoorsCommand}" />
+                
+                <Button Text="👥 Gestion des Utilisateurs" 
+                        BackgroundColor="#FF9800" 
+                        TextColor="White" 
+                        CornerRadius="8"
+                        HeightRequest="50"
+                        Command="{Binding NavigateToUsersCommand}" />
+            </StackLayout>
+        </Grid>
+    </ScrollView>
+
+</ContentPage>

@@ -1,0 +1,23 @@
+<?xml version = "1.0" encoding = "UTF-8" ?>
+<Application xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:local="clr-namespace:Applicatio_de_gestion"
+             xmlns:converters="clr-namespace:Applicatio_de_gestion.Converters"
+             x:Class="Applicatio_de_gestion.App">
+    <Application.Resources>
+        <ResourceDictionary>
+            <ResourceDictionary.MergedDictionaries>
+                <ResourceDictionary Source="Resources/Styles/Colors.xaml" />
+                <ResourceDictionary Source="Resources/Styles/Styles.xaml" />
+            </ResourceDictionary.MergedDictionaries>
+            
+            <!-- Convertisseurs globaux -->
+            <converters:BoolToColorConverter x:Key="BoolToColorConverter" />
+            <converters:InvertedBoolConverter x:Key="InvertedBoolConverter" />
+            <converters:BoolToToggleTextConverter x:Key="BoolToToggleTextConverter" />
+            <converters:BoolToToggleColorConverter x:Key="BoolToToggleColorConverter" />
+            <converters:FirstLetterConverter x:Key="FirstLetterConverter" />
+            <converters:NullToColorConverter x:Key="NullToColorConverter" />
+        </ResourceDictionary>
+    </Application.Resources>
+</Application>
