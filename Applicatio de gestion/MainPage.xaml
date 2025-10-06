@@ -2,96 +2,398 @@
 <ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
              xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
              x:Class="Applicatio_de_gestion.MainPage"
-             Title="{Binding Title}">
+             Title="{Binding Title}"
+             BackgroundColor="#0F1419">
 
     <ScrollView>
-        <Grid Padding="20" RowSpacing="20">
+        <Grid Padding="0" RowSpacing="0">
             <Grid.RowDefinitions>
-                <RowDefinition Height="Auto" />
-                <RowDefinition Height="Auto" />
                 <RowDefinition Height="Auto" />
                 <RowDefinition Height="*" />
             </Grid.RowDefinitions>
 
-            <!-- En-tête -->
-            <Frame Grid.Row="0" BackgroundColor="#2196F3" HasShadow="True" CornerRadius="10">
-                <StackLayout Padding="20">
-                    <Label Text="Système de Gestion NFC" 
-                           FontSize="24" 
+            <!-- En-tête moderne dark -->
+            <Border Grid.Row="0" 
+                    BackgroundColor="#1A1F2E"
+                    StrokeThickness="0"
+                    HeightRequest="220">
+                <Border.StrokeShape>
+                    <RoundRectangle CornerRadius="0,0,35,35" />
+                </Border.StrokeShape>
+                <Grid Padding="25,40,25,25">
+                    <Grid.RowDefinitions>
+                        <RowDefinition Height="Auto" />
+                        <RowDefinition Height="Auto" />
+                        <RowDefinition Height="Auto" />
+                        <RowDefinition Height="Auto" />
+                    </Grid.RowDefinitions>
+                    
+                    <!-- Badge status -->
+                    <Border Grid.Row="0"
+                            BackgroundColor="#00D9FF20"
+                            Stroke="#00D9FF"
+                            StrokeThickness="1"
+                            Padding="12,6"
+                            HorizontalOptions="Start"
+                            Margin="0,0,0,15">
+                        <Border.StrokeShape>
+                            <RoundRectangle CornerRadius="20" />
+                        </Border.StrokeShape>
+                        <Label Text="● SYSTÈME ACTIF" 
+                               FontSize="11" 
+                               FontAttributes="Bold"
+                               TextColor="#00D9FF" />
+                    </Border>
+                    
+                    <!-- Titre principal -->
+                    <Label Grid.Row="1"
+                           Text="SecureDoor Pro" 
+                           FontSize="34" 
                            FontAttributes="Bold" 
-                           TextColor="White" 
-                           HorizontalOptions="Center" />
-                    <Label Text="Tableau de Bord Principal" 
-                           FontSize="16" 
-                           TextColor="White" 
-                           HorizontalOptions="Center" />
+                           TextColor="#FFFFFF" 
+                           HorizontalOptions="Start"
+                           Margin="0,0,0,8" />
+                    
+                    <Label Grid.Row="2"
+                           Text="Système de Gestion d'Accès NFC" 
+                           FontSize="15" 
+                           TextColor="#8B92A8" 
+                           HorizontalOptions="Start"
+                           Margin="0,0,0,18" />
+                    
+                    <!-- Date et heure -->
+                    <HorizontalStackLayout Grid.Row="3" Spacing="10">
+                        <Border BackgroundColor="#00D9FF15"
+                                Padding="8,5"
+                                StrokeThickness="0">
+                            <Border.StrokeShape>
+                                <RoundRectangle CornerRadius="8" />
+                            </Border.StrokeShape>
+                            <HorizontalStackLayout Spacing="6">
+                                <Label Text="📅" FontSize="14" VerticalOptions="Center" />
+                                <Label Text="{Binding CurrentDate}"
+                                       FontSize="13" 
+                                       TextColor="#B8BFD0" 
+                                       VerticalOptions="Center" />
+                            </HorizontalStackLayout>
+                        </Border>
+                    </HorizontalStackLayout>
+                </Grid>
+            </Border>
+
+            <!-- Contenu principal -->
+            <StackLayout Grid.Row="1" Padding="20,20,20,30" Spacing="25">
+                
+                <!-- Cartes de statistiques -->
+                <StackLayout Spacing="15">
+                    <Label Text="Vue d'ensemble" 
+                           FontSize="20" 
+                           FontAttributes="Bold"
+                           TextColor="#FFFFFF"
+                           Margin="5,0,0,5" />
+                    
+                    <Grid ColumnSpacing="15" RowSpacing="15">
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="*" />
+                            <ColumnDefinition Width="*" />
+                        </Grid.ColumnDefinitions>
+                        <Grid.RowDefinitions>
+                            <RowDefinition Height="Auto" />
+                            <RowDefinition Height="Auto" />
+                        </Grid.RowDefinitions>
+
+                        <!-- Carte Utilisateurs -->
+                        <Border Grid.Row="0" Grid.Column="0" 
+                                BackgroundColor="#1A1F2E"
+                                Stroke="#2A3142"
+                                StrokeThickness="1"
+                                Padding="18,16">
+                            <Border.StrokeShape>
+                                <RoundRectangle CornerRadius="18" />
+                            </Border.StrokeShape>
+                            <Grid RowSpacing="10">
+                                <Grid.RowDefinitions>
+                                    <RowDefinition Height="Auto" />
+                                    <RowDefinition Height="Auto" />
+                                    <RowDefinition Height="Auto" />
+                                </Grid.RowDefinitions>
+                                
+                                <Border Grid.Row="0"
+                                        BackgroundColor="#00D9FF20"
+                                        WidthRequest="46"
+                                        HeightRequest="46"
+                                        StrokeThickness="0"
+                                        HorizontalOptions="Start">
+                                    <Border.StrokeShape>
+                                        <RoundRectangle CornerRadius="13" />
+                                    </Border.StrokeShape>
+                                    <Label Text="👥" 
+                                           FontSize="24"
+                                           HorizontalOptions="Center"
+                                           VerticalOptions="Center" />
+                                </Border>
+                                
+                                <Label Grid.Row="1" 
+                                       Text="{Binding TotalUsers}" 
+                                       FontSize="32" 
+                                       FontAttributes="Bold" 
+                                       TextColor="#00D9FF" />
+                                
+                                <Label Grid.Row="2" 
+                                       Text="Utilisateurs" 
+                                       FontSize="13" 
+                                       TextColor="#8B92A8" />
+                            </Grid>
+                        </Border>
+
+                        <!-- Carte Cartes NFC -->
+                        <Border Grid.Row="0" Grid.Column="1" 
+                                BackgroundColor="#1A1F2E"
+                                Stroke="#2A3142"
+                                StrokeThickness="1"
+                                Padding="18,16">
+                            <Border.StrokeShape>
+                                <RoundRectangle CornerRadius="18" />
+                            </Border.StrokeShape>
+                            <Grid RowSpacing="10">
+                                <Grid.RowDefinitions>
+                                    <RowDefinition Height="Auto" />
+                                    <RowDefinition Height="Auto" />
+                                    <RowDefinition Height="Auto" />
+                                </Grid.RowDefinitions>
+                                
+                                <Border Grid.Row="0"
+                                        BackgroundColor="#FF9F0A20"
+                                        WidthRequest="46"
+                                        HeightRequest="46"
+                                        StrokeThickness="0"
+                                        HorizontalOptions="Start">
+                                    <Border.StrokeShape>
+                                        <RoundRectangle CornerRadius="13" />
+                                    </Border.StrokeShape>
+                                    <Label Text="💳" 
+                                           FontSize="24"
+                                           HorizontalOptions="Center"
+                                           VerticalOptions="Center" />
+                                </Border>
+                                
+                                <Label Grid.Row="1" 
+                                       Text="{Binding ActiveCards}" 
+                                       FontSize="32" 
+                                       FontAttributes="Bold" 
+                                       TextColor="#FF9F0A" />
+                                
+                                <Label Grid.Row="2" 
+                                       Text="Cartes Actives" 
+                                       FontSize="13" 
+                                       TextColor="#8B92A8" />
+                            </Grid>
+                        </Border>
+
+                        <!-- Carte Portes Ouvertes -->
+                        <Border Grid.Row="1" Grid.Column="0" 
+                                BackgroundColor="#1A1F2E"
+                                Stroke="#2A3142"
+                                StrokeThickness="1"
+                                Padding="18,16">
+                            <Border.StrokeShape>
+                                <RoundRectangle CornerRadius="18" />
+                            </Border.StrokeShape>
+                            <Grid RowSpacing="10">
+                                <Grid.RowDefinitions>
+                                    <RowDefinition Height="Auto" />
+                                    <RowDefinition Height="Auto" />
+                                    <RowDefinition Height="Auto" />
+                                </Grid.RowDefinitions>
+                                
+                                <Border Grid.Row="0"
+                                        BackgroundColor="#FF453A20"
+                                        WidthRequest="46"
+                                        HeightRequest="46"
+                                        StrokeThickness="0"
+                                        HorizontalOptions="Start">
+                                    <Border.StrokeShape>
+                                        <RoundRectangle CornerRadius="13" />
+                                    </Border.StrokeShape>
+                                    <Label Text="🚪" 
+                                           FontSize="24"
+                                           HorizontalOptions="Center"
+                                           VerticalOptions="Center" />
+                                </Border>
+                                
+                                <Label Grid.Row="1" 
+                                       Text="{Binding OpenDoors}" 
+                                       FontSize="32" 
+                                       FontAttributes="Bold" 
+                                       TextColor="#FF453A" />
+                                
+                                <Label Grid.Row="2" 
+                                       Text="Portes Ouvertes" 
+                                       FontSize="13" 
+                                       TextColor="#8B92A8" />
+                            </Grid>
+                        </Border>
+
+                        <!-- Carte Total Portes -->
+                        <Border Grid.Row="1" Grid.Column="1" 
+                                BackgroundColor="#1A1F2E"
+                                Stroke="#2A3142"
+                                StrokeThickness="1"
+                                Padding="18,16">
+                            <Border.StrokeShape>
+                                <RoundRectangle CornerRadius="18" />
+                            </Border.StrokeShape>
+                            <Grid RowSpacing="10">
+                                <Grid.RowDefinitions>
+                                    <RowDefinition Height="Auto" />
+                                    <RowDefinition Height="Auto" />
+                                    <RowDefinition Height="Auto" />
+                                </Grid.RowDefinitions>
+                                
+                                <Border Grid.Row="0"
+                                        BackgroundColor="#32D74B20"
+                                        WidthRequest="46"
+                                        HeightRequest="46"
+                                        StrokeThickness="0"
+                                        HorizontalOptions="Start">
+                                    <Border.StrokeShape>
+                                        <RoundRectangle CornerRadius="13" />
+                                    </Border.StrokeShape>
+                                    <Label Text="🏢" 
+                                           FontSize="24"
+                                           HorizontalOptions="Center"
+                                           VerticalOptions="Center" />
+                                </Border>
+                                
+                                <Label Grid.Row="1" 
+                                       Text="{Binding TotalDoors}" 
+                                       FontSize="32" 
+                                       FontAttributes="Bold" 
+                                       TextColor="#32D74B" />
+                                
+                                <Label Grid.Row="2" 
+                                       Text="Total Portes" 
+                                       FontSize="13" 
+                                       TextColor="#8B92A8" />
+                            </Grid>
+                        </Border>
+                    </Grid>
                 </StackLayout>
-            </Frame>
 
-            <!-- Statistiques -->
-            <Grid Grid.Row="1" ColumnSpacing="10">
-                <Grid.ColumnDefinitions>
-                    <ColumnDefinition Width="*" />
-                    <ColumnDefinition Width="*" />
-                </Grid.ColumnDefinitions>
-                <Grid.RowDefinitions>
-                    <RowDefinition Height="Auto" />
-                    <RowDefinition Height="Auto" />
-                </Grid.RowDefinitions>
+                <!-- Actions rapides -->
+                <StackLayout Spacing="15">
+                    <Label Text="Actions Rapides" 
+                           FontSize="20" 
+                           FontAttributes="Bold"
+                           TextColor="#FFFFFF"
+                           Margin="5,0,0,5" />
+                    
+                    <!-- Bouton Gestion Utilisateurs -->
+                    <Border BackgroundColor="#1A1F2E"
+                            Stroke="#2A3142"
+                            StrokeThickness="1"
+                            HeightRequest="85">
+                        <Border.StrokeShape>
+                            <RoundRectangle CornerRadius="18" />
+                        </Border.StrokeShape>
+                        <Border.GestureRecognizers>
+                            <TapGestureRecognizer Command="{Binding NavigateToUsersCommand}" />
+                        </Border.GestureRecognizers>
+                        <Grid Padding="20,0" ColumnSpacing="15">
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="Auto" />
+                                <ColumnDefinition Width="*" />
+                                <ColumnDefinition Width="Auto" />
+                            </Grid.ColumnDefinitions>
+                            
+                            <Border Grid.Column="0"
+                                    BackgroundColor="#00D9FF20"
+                                    WidthRequest="52"
+                                    HeightRequest="52"
+                                    StrokeThickness="0"
+                                    VerticalOptions="Center">
+                                <Border.StrokeShape>
+                                    <RoundRectangle CornerRadius="14" />
+                                </Border.StrokeShape>
+                                <Label Text="👥" 
+                                       FontSize="26"
+                                       HorizontalOptions="Center"
+                                       VerticalOptions="Center" />
+                            </Border>
+                            
+                            <StackLayout Grid.Column="1" 
+                                        VerticalOptions="Center"
+                                        Spacing="4">
+                                <Label Text="Gestion des Utilisateurs" 
+                                       FontSize="17" 
+                                       FontAttributes="Bold"
+                                       TextColor="#FFFFFF" />
+                                <Label Text="Gérer les utilisateurs et leurs cartes NFC" 
+                                       FontSize="13" 
+                                       TextColor="#8B92A8" />
+                            </StackLayout>
+                            
+                            <Label Grid.Column="2" 
+                                   Text="›" 
+                                   FontSize="32"
+                                   TextColor="#3A4152"
+                                   VerticalOptions="Center" />
+                        </Grid>
+                    </Border>
 
-                <Frame Grid.Row="0" Grid.Column="0" BackgroundColor="#4CAF50" HasShadow="True" CornerRadius="8">
-                    <StackLayout Padding="15">
-                        <Label Text="{Binding TotalUsers}" FontSize="28" FontAttributes="Bold" TextColor="White" HorizontalOptions="Center" />
-                        <Label Text="Utilisateurs" FontSize="14" TextColor="White" HorizontalOptions="Center" />
-                    </StackLayout>
-                </Frame>
-
-                <Frame Grid.Row="0" Grid.Column="1" BackgroundColor="#FF9800" HasShadow="True" CornerRadius="8">
-                    <StackLayout Padding="15">
-                        <Label Text="{Binding ActiveCards}" FontSize="28" FontAttributes="Bold" TextColor="White" HorizontalOptions="Center" />
-                        <Label Text="Cartes Actives" FontSize="14" TextColor="White" HorizontalOptions="Center" />
-                    </StackLayout>
-                </Frame>
-
-                <Frame Grid.Row="1" Grid.Column="0" BackgroundColor="#F44336" HasShadow="True" CornerRadius="8">
-                    <StackLayout Padding="15">
-                        <Label Text="{Binding OpenDoors}" FontSize="28" FontAttributes="Bold" TextColor="White" HorizontalOptions="Center" />
-                        <Label Text="Portes Ouvertes" FontSize="14" TextColor="White" HorizontalOptions="Center" />
-                    </StackLayout>
-                </Frame>
-
-                <Frame Grid.Row="1" Grid.Column="1" BackgroundColor="#9C27B0" HasShadow="True" CornerRadius="8">
-                    <StackLayout Padding="15">
-                        <Label Text="{Binding TotalDoors}" FontSize="28" FontAttributes="Bold" TextColor="White" HorizontalOptions="Center" />
-                        <Label Text="Total Portes" FontSize="14" TextColor="White" HorizontalOptions="Center" />
-                    </StackLayout>
-                </Frame>
-            </Grid>
-
-            <!-- Menu de Navigation -->
-            <Label Grid.Row="2" Text="Actions Rapides" FontSize="18" FontAttributes="Bold" Margin="0,10,0,5" />
-            
-            <StackLayout Grid.Row="3" Spacing="15">
-                <Button Text="📱 Gestion des Cartes NFC" 
-                        BackgroundColor="#2196F3" 
-                        TextColor="White" 
-                        CornerRadius="8"
-                        HeightRequest="50"
-                        Command="{Binding NavigateToCardsCommand}" />
-                
-                <Button Text="🚪 État des Portes" 
-                        BackgroundColor="#4CAF50" 
-                        TextColor="White" 
-                        CornerRadius="8"
-                        HeightRequest="50"
-                        Command="{Binding NavigateToDoorsCommand}" />
-                
-                <Button Text="👥 Gestion des Utilisateurs" 
-                        BackgroundColor="#FF9800" 
-                        TextColor="White" 
-                        CornerRadius="8"
-                        HeightRequest="50"
-                        Command="{Binding NavigateToUsersCommand}" />
+                    <!-- Bouton État des Portes -->
+                    <Border BackgroundColor="#1A1F2E"
+                            Stroke="#2A3142"
+                            StrokeThickness="1"
+                            HeightRequest="85">
+                        <Border.StrokeShape>
+                            <RoundRectangle CornerRadius="18" />
+                        </Border.StrokeShape>
+                        <Border.GestureRecognizers>
+                            <TapGestureRecognizer Command="{Binding NavigateToDoorsCommand}" />
+                        </Border.GestureRecognizers>
+                        <Grid Padding="20,0" ColumnSpacing="15">
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="Auto" />
+                                <ColumnDefinition Width="*" />
+                                <ColumnDefinition Width="Auto" />
+                            </Grid.ColumnDefinitions>
+                            
+                            <Border Grid.Column="0"
+                                    BackgroundColor="#32D74B20"
+                                    WidthRequest="52"
+                                    HeightRequest="52"
+                                    StrokeThickness="0"
+                                    VerticalOptions="Center">
+                                <Border.StrokeShape>
+                                    <RoundRectangle CornerRadius="14" />
+                                </Border.StrokeShape>
+                                <Label Text="🚪" 
+                                       FontSize="26"
+                                       HorizontalOptions="Center"
+                                       VerticalOptions="Center" />
+                            </Border>
+                            
+                            <StackLayout Grid.Column="1" 
+                                        VerticalOptions="Center"
+                                        Spacing="4">
+                                <Label Text="État des Portes" 
+                                       FontSize="17" 
+                                       FontAttributes="Bold"
+                                       TextColor="#FFFFFF" />
+                                <Label Text="Surveiller et contrôler les accès en temps réel" 
+                                       FontSize="13" 
+                                       TextColor="#8B92A8" />
+                            </StackLayout>
+                            
+                            <Label Grid.Column="2" 
+                                   Text="›" 
+                                   FontSize="32"
+                                   TextColor="#3A4152"
+                                   VerticalOptions="Center" />
+                        </Grid>
+                    </Border>
+                </StackLayout>
             </StackLayout>
         </Grid>
     </ScrollView>

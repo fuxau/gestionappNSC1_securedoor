@@ -17,11 +17,6 @@
 
     <FlyoutItem Title="Gestion" Icon="settings.png">
         <ShellContent
-            Title="Cartes NFC"
-            ContentTemplate="{DataTemplate views:CardsPage}"
-            Route="cards" />
-        
-        <ShellContent
             Title="Utilisateurs"
             ContentTemplate="{DataTemplate views:UsersPage}"
             Route="users" />
