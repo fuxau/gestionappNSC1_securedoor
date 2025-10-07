@@ -2,9 +2,18 @@
 <ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
              xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
              x:Class="Applicatio_de_gestion.MainPage"
-             Title="{Binding Title}"
-             BackgroundColor="#0F1419">
+             Title="{Binding Title}">
 
+    <Grid>
+        <!-- Image de fond -->
+        <Image Source="background.jpg"
+               Aspect="AspectFill"
+               Opacity="0.3" />
+        
+        <!-- Overlay gradient pour effet glassmorphism -->
+        <BoxView Color="#1A1F2E"
+                 Opacity="0.75" />
+        
     <ScrollView>
         <Grid Padding="0" RowSpacing="0">
             <Grid.RowDefinitions>
@@ -12,14 +21,29 @@
                 <RowDefinition Height="*" />
             </Grid.RowDefinitions>
 
-            <!-- En-tête moderne dark -->
+            <!-- En-tête glassmorphism -->
             <Border Grid.Row="0" 
-                    BackgroundColor="#1A1F2E"
+                    BackgroundColor="#FFFFFF"
+                    Opacity="0.15"
                     StrokeThickness="0"
                     HeightRequest="220">
                 <Border.StrokeShape>
                     <RoundRectangle CornerRadius="0,0,35,35" />
                 </Border.StrokeShape>
+            </Border>
+            
+            <Border Grid.Row="0" 
+                    BackgroundColor="Transparent"
+                    Stroke="#FFFFFF"
+                    StrokeThickness="1"
+                    Opacity="0.2"
+                    HeightRequest="220">
+                <Border.StrokeShape>
+                    <RoundRectangle CornerRadius="0,0,35,35" />
+                </Border.StrokeShape>
+            </Border>
+            
+            <Grid Grid.Row="0" HeightRequest="220">
                 <Grid Padding="25,40,25,25">
                     <Grid.RowDefinitions>
                         <RowDefinition Height="Auto" />
@@ -28,10 +52,11 @@
                         <RowDefinition Height="Auto" />
                     </Grid.RowDefinitions>
                     
-                    <!-- Badge status -->
+                    <!-- Badge status glassmorphism -->
                     <Border Grid.Row="0"
-                            BackgroundColor="#00D9FF20"
-                            Stroke="#00D9FF"
+                            BackgroundColor="#FFFFFF"
+                            Opacity="0.2"
+                            Stroke="#FFFFFF"
                             StrokeThickness="1"
                             Padding="12,6"
                             HorizontalOptions="Start"
@@ -39,10 +64,16 @@
                         <Border.StrokeShape>
                             <RoundRectangle CornerRadius="20" />
                         </Border.StrokeShape>
+                    </Border>
+                    <Border Grid.Row="0"
+                            BackgroundColor="Transparent"
+                            Padding="12,6"
+                            HorizontalOptions="Start"
+                            Margin="0,0,0,15">
                         <Label Text="● SYSTÈME ACTIF" 
                                FontSize="11" 
                                FontAttributes="Bold"
-                               TextColor="#00D9FF" />
+                               TextColor="#FFFFFF" />
                     </Border>
                     
                     <!-- Titre principal -->
@@ -79,7 +110,7 @@
                         </Border>
                     </HorizontalStackLayout>
                 </Grid>
-            </Border>
+            </Grid>
 
             <!-- Contenu principal -->
             <StackLayout Grid.Row="1" Padding="20,20,20,30" Spacing="25">
@@ -102,15 +133,18 @@
                             <RowDefinition Height="Auto" />
                         </Grid.RowDefinitions>
 
-                        <!-- Carte Utilisateurs -->
+                        <!-- Carte Utilisateurs glassmorphism -->
                         <Border Grid.Row="0" Grid.Column="0" 
-                                BackgroundColor="#1A1F2E"
-                                Stroke="#2A3142"
+                                BackgroundColor="#FFFFFF"
+                                Opacity="0.15"
+                                Stroke="#FFFFFF"
                                 StrokeThickness="1"
                                 Padding="18,16">
                             <Border.StrokeShape>
                                 <RoundRectangle CornerRadius="18" />
                             </Border.StrokeShape>
+                        </Border>
+                        <Grid Grid.Row="0" Grid.Column="0" Padding="18,16">
                             <Grid RowSpacing="10">
                                 <Grid.RowDefinitions>
                                     <RowDefinition Height="Auto" />
@@ -137,24 +171,28 @@
                                        Text="{Binding TotalUsers}" 
                                        FontSize="32" 
                                        FontAttributes="Bold" 
-                                       TextColor="#00D9FF" />
+                                       TextColor="#FFFFFF" />
                                 
                                 <Label Grid.Row="2" 
                                        Text="Utilisateurs" 
                                        FontSize="13" 
-                                       TextColor="#8B92A8" />
+                                       TextColor="#FFFFFF" 
+                                       Opacity="0.7" />
                             </Grid>
-                        </Border>
+                        </Grid>
 
-                        <!-- Carte Cartes NFC -->
+                        <!-- Carte Cartes NFC glassmorphism -->
                         <Border Grid.Row="0" Grid.Column="1" 
-                                BackgroundColor="#1A1F2E"
-                                Stroke="#2A3142"
+                                BackgroundColor="#FFFFFF"
+                                Opacity="0.15"
+                                Stroke="#FFFFFF"
                                 StrokeThickness="1"
                                 Padding="18,16">
                             <Border.StrokeShape>
                                 <RoundRectangle CornerRadius="18" />
                             </Border.StrokeShape>
+                        </Border>
+                        <Grid Grid.Row="0" Grid.Column="1" Padding="18,16">
                             <Grid RowSpacing="10">
                                 <Grid.RowDefinitions>
                                     <RowDefinition Height="Auto" />
@@ -181,24 +219,28 @@
                                        Text="{Binding ActiveCards}" 
                                        FontSize="32" 
                                        FontAttributes="Bold" 
-                                       TextColor="#FF9F0A" />
+                                       TextColor="#FFFFFF" />
                                 
                                 <Label Grid.Row="2" 
                                        Text="Cartes Actives" 
                                        FontSize="13" 
-                                       TextColor="#8B92A8" />
+                                       TextColor="#FFFFFF" 
+                                       Opacity="0.7" />
                             </Grid>
-                        </Border>
+                        </Grid>
 
-                        <!-- Carte Portes Ouvertes -->
+                        <!-- Carte Portes Ouvertes glassmorphism -->
                         <Border Grid.Row="1" Grid.Column="0" 
-                                BackgroundColor="#1A1F2E"
-                                Stroke="#2A3142"
+                                BackgroundColor="#FFFFFF"
+                                Opacity="0.15"
+                                Stroke="#FFFFFF"
                                 StrokeThickness="1"
                                 Padding="18,16">
                             <Border.StrokeShape>
                                 <RoundRectangle CornerRadius="18" />
                             </Border.StrokeShape>
+                        </Border>
+                        <Grid Grid.Row="1" Grid.Column="0" Padding="18,16">
                             <Grid RowSpacing="10">
                                 <Grid.RowDefinitions>
                                     <RowDefinition Height="Auto" />
@@ -225,24 +267,28 @@
                                        Text="{Binding OpenDoors}" 
                                        FontSize="32" 
                                        FontAttributes="Bold" 
-                                       TextColor="#FF453A" />
+                                       TextColor="#FFFFFF" />
                                 
                                 <Label Grid.Row="2" 
                                        Text="Portes Ouvertes" 
                                        FontSize="13" 
-                                       TextColor="#8B92A8" />
+                                       TextColor="#FFFFFF" 
+                                       Opacity="0.7" />
                             </Grid>
-                        </Border>
+                        </Grid>
 
-                        <!-- Carte Total Portes -->
+                        <!-- Carte Total Portes glassmorphism -->
                         <Border Grid.Row="1" Grid.Column="1" 
-                                BackgroundColor="#1A1F2E"
-                                Stroke="#2A3142"
+                                BackgroundColor="#FFFFFF"
+                                Opacity="0.15"
+                                Stroke="#FFFFFF"
                                 StrokeThickness="1"
                                 Padding="18,16">
                             <Border.StrokeShape>
                                 <RoundRectangle CornerRadius="18" />
                             </Border.StrokeShape>
+                        </Border>
+                        <Grid Grid.Row="1" Grid.Column="1" Padding="18,16">
                             <Grid RowSpacing="10">
                                 <Grid.RowDefinitions>
                                     <RowDefinition Height="Auto" />
@@ -269,14 +315,15 @@
                                        Text="{Binding TotalDoors}" 
                                        FontSize="32" 
                                        FontAttributes="Bold" 
-                                       TextColor="#32D74B" />
+                                       TextColor="#FFFFFF" />
                                 
                                 <Label Grid.Row="2" 
                                        Text="Total Portes" 
                                        FontSize="13" 
-                                       TextColor="#8B92A8" />
+                                       TextColor="#FFFFFF" 
+                                       Opacity="0.7" />
                             </Grid>
-                        </Border>
+                        </Grid>
                     </Grid>
                 </StackLayout>
 
@@ -289,16 +336,10 @@
                            Margin="5,0,0,5" />
                     
                     <!-- Bouton Gestion Utilisateurs -->
-                    <Border BackgroundColor="#1A1F2E"
-                            Stroke="#2A3142"
-                            StrokeThickness="1"
-                            HeightRequest="85">
-                        <Border.StrokeShape>
-                            <RoundRectangle CornerRadius="18" />
-                        </Border.StrokeShape>
-                        <Border.GestureRecognizers>
+                    <Grid HeightRequest="85">
+                        <Grid.GestureRecognizers>
                             <TapGestureRecognizer Command="{Binding NavigateToUsersCommand}" />
-                        </Border.GestureRecognizers>
+                        </Grid.GestureRecognizers>
                         <Grid Padding="20,0" ColumnSpacing="15">
                             <Grid.ColumnDefinitions>
                                 <ColumnDefinition Width="Auto" />
@@ -306,20 +347,11 @@
                                 <ColumnDefinition Width="Auto" />
                             </Grid.ColumnDefinitions>
                             
-                            <Border Grid.Column="0"
-                                    BackgroundColor="#00D9FF20"
-                                    WidthRequest="52"
-                                    HeightRequest="52"
-                                    StrokeThickness="0"
-                                    VerticalOptions="Center">
-                                <Border.StrokeShape>
-                                    <RoundRectangle CornerRadius="14" />
-                                </Border.StrokeShape>
-                                <Label Text="👥" 
-                                       FontSize="26"
-                                       HorizontalOptions="Center"
-                                       VerticalOptions="Center" />
-                            </Border>
+                            <Label Text="👥" 
+                                   FontSize="26"
+                                   Grid.Column="0"
+                                   VerticalOptions="Center"
+                                   Margin="0,0,0,0" />
                             
                             <StackLayout Grid.Column="1" 
                                         VerticalOptions="Center"
@@ -336,22 +368,17 @@
                             <Label Grid.Column="2" 
                                    Text="›" 
                                    FontSize="32"
-                                   TextColor="#3A4152"
+                                   TextColor="#FFFFFF"
+                                   Opacity="0.4"
                                    VerticalOptions="Center" />
                         </Grid>
-                    </Border>
+                    </Grid>
 
                     <!-- Bouton État des Portes -->
-                    <Border BackgroundColor="#1A1F2E"
-                            Stroke="#2A3142"
-                            StrokeThickness="1"
-                            HeightRequest="85">
-                        <Border.StrokeShape>
-                            <RoundRectangle CornerRadius="18" />
-                        </Border.StrokeShape>
-                        <Border.GestureRecognizers>
+                    <Grid HeightRequest="85">
+                        <Grid.GestureRecognizers>
                             <TapGestureRecognizer Command="{Binding NavigateToDoorsCommand}" />
-                        </Border.GestureRecognizers>
+                        </Grid.GestureRecognizers>
                         <Grid Padding="20,0" ColumnSpacing="15">
                             <Grid.ColumnDefinitions>
                                 <ColumnDefinition Width="Auto" />
@@ -359,20 +386,11 @@
                                 <ColumnDefinition Width="Auto" />
                             </Grid.ColumnDefinitions>
                             
-                            <Border Grid.Column="0"
-                                    BackgroundColor="#32D74B20"
-                                    WidthRequest="52"
-                                    HeightRequest="52"
-                                    StrokeThickness="0"
-                                    VerticalOptions="Center">
-                                <Border.StrokeShape>
-                                    <RoundRectangle CornerRadius="14" />
-                                </Border.StrokeShape>
-                                <Label Text="🚪" 
-                                       FontSize="26"
-                                       HorizontalOptions="Center"
-                                       VerticalOptions="Center" />
-                            </Border>
+                            <Label Text="🚪" 
+                                   FontSize="26"
+                                   Grid.Column="0"
+                                   VerticalOptions="Center"
+                                   Margin="0,0,0,0" />
                             
                             <StackLayout Grid.Column="1" 
                                         VerticalOptions="Center"
@@ -389,13 +407,15 @@
                             <Label Grid.Column="2" 
                                    Text="›" 
                                    FontSize="32"
-                                   TextColor="#3A4152"
+                                   TextColor="#FFFFFF"
+                                   Opacity="0.4"
                                    VerticalOptions="Center" />
                         </Grid>
-                    </Border>
+                    </Grid>
                 </StackLayout>
             </StackLayout>
         </Grid>
     </ScrollView>
+    </Grid>
 
 </ContentPage>
