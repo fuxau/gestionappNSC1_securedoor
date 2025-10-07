@@ -1,0 +1,460 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="Applicatio_de_gestion.Views.UsersPage"
+             Title="{Binding Title}"
+             BackgroundColor="#0F1419">
+
+    <Grid>
+        <!-- Contenu principal -->
+        <Grid Padding="20" RowSpacing="15">
+            <Grid.RowDefinitions>
+                <RowDefinition Height="Auto" />
+                <RowDefinition Height="Auto" />
+                <RowDefinition Height="*" />
+            </Grid.RowDefinitions>
+
+            <!-- En-tête moderne dark -->
+            <Border Grid.Row="0" 
+                    BackgroundColor="#1A1F2E"
+                    StrokeThickness="0"
+                    HeightRequest="130"
+                    Margin="-20,-20,-20,0">
+                <Border.StrokeShape>
+                    <RoundRectangle CornerRadius="0,0,35,35" />
+                </Border.StrokeShape>
+                <Grid Padding="25,35,25,20">
+                    <Grid.RowDefinitions>
+                        <RowDefinition Height="Auto" />
+                        <RowDefinition Height="Auto" />
+                        <RowDefinition Height="Auto" />
+                    </Grid.RowDefinitions>
+                    
+                    <Label Grid.Row="0"
+                           Text="Gestion des Utilisateurs" 
+                           FontSize="28" 
+                           FontAttributes="Bold" 
+                           TextColor="#FFFFFF" 
+                           HorizontalOptions="Start" 
+                           Margin="0,0,0,6"/>
+                    
+                    <Label Grid.Row="1"
+                           Text="{Binding Users.Count, StringFormat='{0} utilisateur(s) actif(s)'}"
+                           FontSize="14" 
+                           TextColor="#8B92A8" 
+                           HorizontalOptions="Start"
+                           Margin="0,0,0,12" />
+                    
+                    <Border Grid.Row="2"
+                            BackgroundColor="#00D9FF15"
+                            Padding="10,5"
+                            HorizontalOptions="Start"
+                            StrokeThickness="0">
+                        <Border.StrokeShape>
+                            <RoundRectangle CornerRadius="8" />
+                        </Border.StrokeShape>
+                        <Label Text="👥 UTILISATEURS" 
+                               FontSize="11" 
+                               FontAttributes="Bold"
+                               TextColor="#00D9FF" />
+                    </Border>
+                </Grid>
+            </Border>
+
+            <!-- Barre de recherche dark -->
+            <Border Grid.Row="1"
+                    BackgroundColor="#1A1F2E"
+                    Stroke="#2A3142"
+                    StrokeThickness="1"
+                    Padding="5"
+                    Margin="0,10,0,0">
+                <Border.StrokeShape>
+                    <RoundRectangle CornerRadius="16" />
+                </Border.StrokeShape>
+                <Grid ColumnSpacing="12" Padding="12,8">
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="Auto" />
+                        <ColumnDefinition Width="*" />
+                    </Grid.ColumnDefinitions>
+                    
+                    <Label Grid.Column="0" 
+                           Text="🔍" 
+                           FontSize="20" 
+                           VerticalOptions="Center"
+                           Margin="3,0,0,0"/>
+                    
+                    <Entry Grid.Column="1" 
+                           Placeholder="Rechercher un utilisateur..."
+                           Text="{Binding SearchText}"
+                           TextColor="#FFFFFF"
+                           PlaceholderColor="#6B7280"
+                           FontSize="15"
+                           VerticalOptions="Center"
+                           BackgroundColor="Transparent"/>
+                </Grid>
+            </Border>
+
+            <!-- Liste des utilisateurs -->
+            <ScrollView Grid.Row="2">
+                <StackLayout Spacing="12" Padding="0,10">
+                    <CollectionView ItemsSource="{Binding Users}">
+                        <CollectionView.ItemTemplate>
+                            <DataTemplate>
+                                <Border BackgroundColor="#1A1F2E"
+                                        Stroke="#2A3142"
+                                        StrokeThickness="1"
+                                        Padding="0"
+                                        Margin="0,6">
+                                    <Border.StrokeShape>
+                                        <RoundRectangle CornerRadius="18" />
+                                    </Border.StrokeShape>
+                                    <Grid Padding="18,14" ColumnSpacing="15">
+                                        <Grid.ColumnDefinitions>
+                                            <ColumnDefinition Width="60" />
+                                            <ColumnDefinition Width="*" />
+                                            <ColumnDefinition Width="Auto" />
+                                        </Grid.ColumnDefinitions>
+                                        <Grid.RowDefinitions>
+                                            <RowDefinition Height="Auto" />
+                                            <RowDefinition Height="Auto" />
+                                            <RowDefinition Height="Auto" />
+                                        </Grid.RowDefinitions>
+
+                                        <!-- Avatar moderne dark -->
+                                        <Border Grid.Row="0" Grid.Column="0" Grid.RowSpan="3"
+                                                BackgroundColor="#00D9FF"
+                                                WidthRequest="58"
+                                                HeightRequest="58"
+                                                StrokeThickness="0"
+                                                VerticalOptions="Center">
+                                            <Border.StrokeShape>
+                                                <RoundRectangle CornerRadius="16" />
+                                            </Border.StrokeShape>
+                                            <Label Text="{Binding Prenom, Converter={StaticResource FirstLetterConverter}}" 
+                                                   FontSize="24" 
+                                                   FontAttributes="Bold"
+                                                   TextColor="#0F1419"
+                                                   HorizontalOptions="Center"
+                                                   VerticalOptions="Center" />
+                                        </Border>
+
+                                        <!-- Nom complet -->
+                                        <Label Grid.Row="0" Grid.Column="1" 
+                                               FontSize="17" 
+                                               FontAttributes="Bold"
+                                               TextColor="#FFFFFF"
+                                               VerticalOptions="Center">
+                                            <Label.FormattedText>
+                                                <FormattedString>
+                                                    <Span Text="{Binding Prenom}" />
+                                                    <Span Text=" " />
+                                                    <Span Text="{Binding Nom}" />
+                                                </FormattedString>
+                                            </Label.FormattedText>
+                                        </Label>
+                                        
+                                        <!-- Niveau d'accès avec badge -->
+                                        <Border Grid.Row="1" Grid.Column="1"
+                                                BackgroundColor="#00D9FF20"
+                                                StrokeThickness="0"
+                                                Padding="10,5"
+                                                HorizontalOptions="Start"
+                                                Margin="0,6,0,5">
+                                            <Border.StrokeShape>
+                                                <RoundRectangle CornerRadius="10" />
+                                            </Border.StrokeShape>
+                                            <Label Text="{Binding AccesNecessaire}" 
+                                                   FontSize="12" 
+                                                   FontAttributes="Bold"
+                                                   TextColor="#00D9FF" />
+                                        </Border>
+                                        
+                                        <!-- Info carte NFC -->
+                                        <HorizontalStackLayout Grid.Row="2" Grid.Column="1" Spacing="6">
+                                            <Label Text="💳" FontSize="13" VerticalOptions="Center" />
+                                            <Label Text="{Binding UidCarte, TargetNullValue='Non assignée'}" 
+                                                   FontSize="12" 
+                                                   TextColor="{Binding UidCarte, Converter={StaticResource NullToColorConverter}}"
+                                                   VerticalOptions="Center" />
+                                        </HorizontalStackLayout>
+
+                                        <!-- Boutons d'action -->
+                                        <HorizontalStackLayout Grid.Row="0" Grid.Column="2" Grid.RowSpan="3" 
+                                                              Spacing="8"
+                                                              VerticalOptions="Center">
+                                            <Border BackgroundColor="#00D9FF20"
+                                                    Stroke="#00D9FF"
+                                                    StrokeThickness="1"
+                                                    Padding="10"
+                                                    WidthRequest="42"
+                                                    HeightRequest="42">
+                                                <Border.StrokeShape>
+                                                    <RoundRectangle CornerRadius="12" />
+                                                </Border.StrokeShape>
+                                                <Border.GestureRecognizers>
+                                                    <TapGestureRecognizer Command="{Binding Source={RelativeSource AncestorType={x:Type ContentPage}}, Path=BindingContext.AssignCardCommand}"
+                                                                         CommandParameter="{Binding .}" />
+                                                </Border.GestureRecognizers>
+                                                <Label Text="📱" 
+                                                       FontSize="18"
+                                                       HorizontalOptions="Center"
+                                                       VerticalOptions="Center" />
+                                            </Border>
+
+                                            <Border BackgroundColor="#FF453A20"
+                                                    Stroke="#FF453A"
+                                                    StrokeThickness="1"
+                                                    Padding="10"
+                                                    WidthRequest="42"
+                                                    HeightRequest="42">
+                                                <Border.StrokeShape>
+                                                    <RoundRectangle CornerRadius="12" />
+                                                </Border.StrokeShape>
+                                                <Border.GestureRecognizers>
+                                                    <TapGestureRecognizer Command="{Binding Source={RelativeSource AncestorType={x:Type ContentPage}}, Path=BindingContext.DeleteUserCommand}"
+                                                                         CommandParameter="{Binding .}" />
+                                                </Border.GestureRecognizers>
+                                                <Label Text="🗑️" 
+                                                       FontSize="18"
+                                                       HorizontalOptions="Center"
+                                                       VerticalOptions="Center" />
+                                            </Border>
+                                        </HorizontalStackLayout>
+                                    </Grid>
+                                </Border>
+                            </DataTemplate>
+                        </CollectionView.ItemTemplate>
+                    </CollectionView>
+                </StackLayout>
+            </ScrollView>
+        </Grid>
+
+        <!-- Bouton flottant moderne -->
+        <Border BackgroundColor="#00D9FF"
+                StrokeThickness="0"
+                WidthRequest="64"
+                HeightRequest="64"
+                HorizontalOptions="End"
+                VerticalOptions="End"
+                Margin="25">
+            <Border.StrokeShape>
+                <RoundRectangle CornerRadius="18" />
+            </Border.StrokeShape>
+            <Border.Shadow>
+                <Shadow Brush="#00D9FF" Opacity="0.4" Radius="20" Offset="0,8" />
+            </Border.Shadow>
+            <Border.GestureRecognizers>
+                <TapGestureRecognizer Command="{Binding ShowAddUserModalCommand}" />
+            </Border.GestureRecognizers>
+            <Label Text="+" 
+                   FontSize="32" 
+                   FontAttributes="Bold"
+                   TextColor="#0F1419"
+                   HorizontalOptions="Center"
+                   VerticalOptions="Center" />
+        </Border>
+
+        <!-- Modal d'ajout d'utilisateur dark -->
+        <Grid IsVisible="{Binding IsAddUserModalVisible}"
+              BackgroundColor="#CC000000">
+            <Grid.GestureRecognizers>
+                <TapGestureRecognizer Command="{Binding CloseAddUserModalCommand}" />
+            </Grid.GestureRecognizers>
+            
+            <Border BackgroundColor="#1A1F2E"
+                    Stroke="#2A3142"
+                    StrokeThickness="1"
+                    Padding="0"
+                    Margin="25,80,25,80"
+                    VerticalOptions="Start">
+                <Border.StrokeShape>
+                    <RoundRectangle CornerRadius="24" />
+                </Border.StrokeShape>
+                <Border.GestureRecognizers>
+                    <TapGestureRecognizer />
+                </Border.GestureRecognizers>
+                
+                <Grid RowSpacing="0">
+                    <Grid.RowDefinitions>
+                        <RowDefinition Height="Auto" />
+                        <RowDefinition Height="*" />
+                    </Grid.RowDefinitions>
+
+                    <!-- En-tête du modal dark -->
+                    <Border Grid.Row="0"
+                            BackgroundColor="#252B3A"
+                            StrokeThickness="0">
+                        <Border.StrokeShape>
+                            <RoundRectangle CornerRadius="24,24,0,0" />
+                        </Border.StrokeShape>
+                        <Grid Padding="22,18">
+                            <Label Text="Nouvel Utilisateur" 
+                                   FontSize="20" 
+                                   FontAttributes="Bold" 
+                                   TextColor="#FFFFFF"
+                                   VerticalOptions="Center" />
+                            
+                            <Border BackgroundColor="#3A4152"
+                                    StrokeThickness="0"
+                                    WidthRequest="34"
+                                    HeightRequest="34"
+                                    HorizontalOptions="End"
+                                    VerticalOptions="Center">
+                                <Border.StrokeShape>
+                                    <RoundRectangle CornerRadius="10" />
+                                </Border.StrokeShape>
+                                <Border.GestureRecognizers>
+                                    <TapGestureRecognizer Command="{Binding CloseAddUserModalCommand}" />
+                                </Border.GestureRecognizers>
+                                <Label Text="✕" 
+                                       FontSize="18"
+                                       FontAttributes="Bold"
+                                       TextColor="#8B92A8"
+                                       HorizontalOptions="Center"
+                                       VerticalOptions="Center" />
+                            </Border>
+                        </Grid>
+                    </Border>
+
+                    <!-- Formulaire dark -->
+                    <StackLayout Grid.Row="1" Padding="22,18" Spacing="14">
+                        <!-- Champ Nom -->
+                        <Border BackgroundColor="#252B3A" 
+                                Stroke="#3A4152"
+                                StrokeThickness="1"
+                                Padding="14,8">
+                            <Border.StrokeShape>
+                                <RoundRectangle CornerRadius="12" />
+                            </Border.StrokeShape>
+                            <Entry Placeholder="Nom" 
+                                   Text="{Binding NewUserNom}"
+                                   FontSize="15"
+                                   TextColor="#FFFFFF"
+                                   PlaceholderColor="#6B7280"
+                                   BackgroundColor="Transparent" />
+                        </Border>
+                        
+                        <!-- Champ Prénom -->
+                        <Border BackgroundColor="#252B3A" 
+                                Stroke="#3A4152"
+                                StrokeThickness="1"
+                                Padding="14,8">
+                            <Border.StrokeShape>
+                                <RoundRectangle CornerRadius="12" />
+                            </Border.StrokeShape>
+                            <Entry Placeholder="Prénom" 
+                                   Text="{Binding NewUserPrenom}"
+                                   FontSize="15"
+                                   TextColor="#FFFFFF"
+                                   PlaceholderColor="#6B7280"
+                                   BackgroundColor="Transparent" />
+                        </Border>
+                        
+                        <!-- Champ Niveau d'accès -->
+                        <Border BackgroundColor="#252B3A" 
+                                Stroke="#3A4152"
+                                StrokeThickness="1"
+                                Padding="14,8">
+                            <Border.StrokeShape>
+                                <RoundRectangle CornerRadius="12" />
+                            </Border.StrokeShape>
+                            <Entry Placeholder="Niveau d'accès (ex: Niveau 1)" 
+                                   Text="{Binding NewUserAcces}"
+                                   FontSize="15"
+                                   TextColor="#FFFFFF"
+                                   PlaceholderColor="#6B7280"
+                                   BackgroundColor="Transparent" />
+                        </Border>
+                        
+                        <!-- Section Carte NFC dark -->
+                        <StackLayout Spacing="12" Margin="0,8,0,0">
+                            <Label Text="📱 Carte NFC (optionnel)" 
+                                   FontSize="15" 
+                                   FontAttributes="Bold"
+                                   TextColor="#FFFFFF"
+                                   Margin="0,4,0,0" />
+                            
+                            <!-- Champ UID de la carte -->
+                            <Border BackgroundColor="#00D9FF15" 
+                                    Stroke="#00D9FF40"
+                                    StrokeThickness="1"
+                                    Padding="14,8">
+                                <Border.StrokeShape>
+                                    <RoundRectangle CornerRadius="12" />
+                                </Border.StrokeShape>
+                                <Entry Placeholder="UID de la carte (optionnel)" 
+                                       Text="{Binding CardUid}"
+                                       FontSize="15"
+                                       TextColor="#00D9FF"
+                                       PlaceholderColor="#6B7280"
+                                       BackgroundColor="Transparent"
+                                       IsReadOnly="True" />
+                            </Border>
+                            
+                            <!-- Bouton Lire Carte NFC -->
+                            <Border BackgroundColor="#00D9FF"
+                                    StrokeThickness="0"
+                                    HeightRequest="50">
+                                <Border.StrokeShape>
+                                    <RoundRectangle CornerRadius="12" />
+                                </Border.StrokeShape>
+                                <Border.GestureRecognizers>
+                                    <TapGestureRecognizer Command="{Binding ReadNFCCommand}" />
+                                </Border.GestureRecognizers>
+                                <HorizontalStackLayout HorizontalOptions="Center" 
+                                                      VerticalOptions="Center"
+                                                      Spacing="10">
+                                    <Label Text="📖" 
+                                           FontSize="20"
+                                           VerticalOptions="Center" />
+                                    <Label Text="Lire une carte NFC" 
+                                           FontSize="16"
+                                           FontAttributes="Bold"
+                                           TextColor="#0F1419"
+                                           VerticalOptions="Center" />
+                                    <ActivityIndicator IsRunning="{Binding IsReading}"
+                                                      IsVisible="{Binding IsReading}"
+                                                      Color="#0F1419"
+                                                      VerticalOptions="Center" />
+                                </HorizontalStackLayout>
+                            </Border>
+                            
+                            <!-- Statut de lecture -->
+                            <Border BackgroundColor="#FF9F0A20" 
+                                    StrokeThickness="0"
+                                    Padding="12,10">
+                                <Border.StrokeShape>
+                                    <RoundRectangle CornerRadius="10" />
+                                </Border.StrokeShape>
+                                <Label Text="{Binding StatusMessage}" 
+                                       FontSize="13" 
+                                       TextColor="#FF9F0A"
+                                       HorizontalOptions="Center" />
+                            </Border>
+                        </StackLayout>
+                        
+                        <!-- Bouton Ajouter -->
+                        <Border BackgroundColor="#00D9FF"
+                                StrokeThickness="0"
+                                HeightRequest="54"
+                                Margin="0,12,0,0">
+                            <Border.StrokeShape>
+                                <RoundRectangle CornerRadius="14" />
+                            </Border.StrokeShape>
+                            <Border.GestureRecognizers>
+                                <TapGestureRecognizer Command="{Binding AddUserCommand}" />
+                            </Border.GestureRecognizers>
+                            <Label Text="Ajouter l'utilisateur" 
+                                   FontSize="17"
+                                   FontAttributes="Bold"
+                                   TextColor="#0F1419"
+                                   HorizontalOptions="Center"
+                                   VerticalOptions="Center" />
+                        </Border>
+                    </StackLayout>
+                </Grid>
+            </Border>
+        </Grid>
+    </Grid>
+
+</ContentPage>

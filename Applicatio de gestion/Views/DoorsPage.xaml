@@ -1,0 +1,207 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="Applicatio_de_gestion.Views.DoorsPage"
+             Title="{Binding Title}"
+             BackgroundColor="#0F1419">
+
+    <Grid Padding="20" RowSpacing="15">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="*" />
+        </Grid.RowDefinitions>
+
+        <!-- En-tête dark -->
+        <Border Grid.Row="0" 
+                BackgroundColor="#1A1F2E" 
+                StrokeThickness="0"
+                Margin="-20,-20,-20,0"
+                HeightRequest="130">
+            <Border.StrokeShape>
+                <RoundRectangle CornerRadius="0,0,35,35" />
+            </Border.StrokeShape>
+            <Grid Padding="25,35,25,20">
+                <Grid.RowDefinitions>
+                    <RowDefinition Height="Auto" />
+                    <RowDefinition Height="Auto" />
+                    <RowDefinition Height="Auto" />
+                </Grid.RowDefinitions>
+                
+                <Label Grid.Row="0"
+                       Text="État des Portes" 
+                       FontSize="28" 
+                       FontAttributes="Bold" 
+                       TextColor="#FFFFFF" 
+                       HorizontalOptions="Start"
+                       Margin="0,0,0,6" />
+                
+                <Label Grid.Row="1"
+                       Text="Surveillance en temps réel"
+                       FontSize="14" 
+                       TextColor="#8B92A8" 
+                       HorizontalOptions="Start"
+                       Margin="0,0,0,12" />
+                
+                <Border Grid.Row="2"
+                        BackgroundColor="#32D74B15"
+                        Padding="10,5"
+                        HorizontalOptions="Start"
+                        StrokeThickness="0">
+                    <Border.StrokeShape>
+                        <RoundRectangle CornerRadius="8" />
+                    </Border.StrokeShape>
+                    <Label Text="🚪 SURVEILLANCE" 
+                           FontSize="11" 
+                           FontAttributes="Bold"
+                           TextColor="#32D74B" />
+                </Border>
+            </Grid>
+        </Border>
+
+        <!-- Contrôles dark -->
+        <Border Grid.Row="1" 
+                BackgroundColor="#1A1F2E" 
+                Stroke="#2A3142"
+                StrokeThickness="1"
+                Margin="0,10,0,0">
+            <Border.StrokeShape>
+                <RoundRectangle CornerRadius="16" />
+            </Border.StrokeShape>
+            <Grid Padding="18,14" ColumnSpacing="15">
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="*" />
+                    <ColumnDefinition Width="Auto" />
+                </Grid.ColumnDefinitions>
+                <Grid.RowDefinitions>
+                    <RowDefinition Height="Auto" />
+                    <RowDefinition Height="Auto" />
+                </Grid.RowDefinitions>
+
+                <Label Grid.Row="0" Grid.Column="0" 
+                       Text="{Binding LastUpdate, StringFormat='Dernière mise à jour: {0:HH:mm:ss}'}" 
+                       FontSize="13"
+                       TextColor="#8B92A8" />
+                
+                <Label Grid.Row="1" Grid.Column="0" 
+                       Text="{Binding ConnectionStatus, StringFormat='Statut: {0}'}" 
+                       FontSize="13" 
+                       TextColor="#32D74B"
+                       Margin="0,4,0,0" />
+
+                <Border Grid.Row="0" Grid.Column="1" Grid.RowSpan="2"
+                        BackgroundColor="#00D9FF"
+                        StrokeThickness="0"
+                        Padding="16,10"
+                        VerticalOptions="Center">
+                    <Border.StrokeShape>
+                        <RoundRectangle CornerRadius="12" />
+                    </Border.StrokeShape>
+                    <Border.GestureRecognizers>
+                        <TapGestureRecognizer Command="{Binding RefreshCommand}" />
+                    </Border.GestureRecognizers>
+                    <Label Text="🔄 Actualiser" 
+                           FontSize="14"
+                           FontAttributes="Bold"
+                           TextColor="#0F1419"
+                           VerticalOptions="Center" />
+                </Border>
+            </Grid>
+        </Border>
+
+        <!-- Liste des portes dark -->
+        <CollectionView Grid.Row="2" ItemsSource="{Binding Doors}" Margin="0,10,0,0">
+            <CollectionView.ItemTemplate>
+                <DataTemplate>
+                    <Border BackgroundColor="#1A1F2E"
+                            Stroke="#2A3142"
+                            StrokeThickness="1"
+                            Margin="0,6">
+                        <Border.StrokeShape>
+                            <RoundRectangle CornerRadius="18" />
+                        </Border.StrokeShape>
+                        <Grid Padding="18,14" ColumnSpacing="14">
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="Auto" />
+                                <ColumnDefinition Width="*" />
+                                <ColumnDefinition Width="Auto" />
+                            </Grid.ColumnDefinitions>
+                            <Grid.RowDefinitions>
+                                <RowDefinition Height="Auto" />
+                                <RowDefinition Height="Auto" />
+                                <RowDefinition Height="Auto" />
+                            </Grid.RowDefinitions>
+
+                            <!-- Indicateur d'état moderne -->
+                            <Border Grid.Row="0" Grid.Column="0" Grid.RowSpan="3"
+                                    WidthRequest="12" 
+                                    HeightRequest="12"
+                                    BackgroundColor="{Binding EstOuverte, Converter={StaticResource BoolToColorConverter}}"
+                                    StrokeThickness="0"
+                                    VerticalOptions="Center"
+                                    Margin="0,0,8,0">
+                                <Border.StrokeShape>
+                                    <RoundRectangle CornerRadius="6" />
+                                </Border.StrokeShape>
+                            </Border>
+
+                            <Label Grid.Row="0" Grid.Column="1" 
+                                   Text="{Binding Nom}" 
+                                   FontSize="17" 
+                                   FontAttributes="Bold"
+                                   TextColor="#FFFFFF" />
+                            
+                            <Label Grid.Row="1" Grid.Column="1" 
+                                   Text="{Binding Emplacement}" 
+                                   FontSize="13" 
+                                   TextColor="#8B92A8"
+                                   Margin="0,4,0,0" />
+                            
+                            <Label Grid.Row="2" Grid.Column="1" 
+                                   Text="{Binding DerniereActivite, StringFormat='Dernière activité: {0:HH:mm}'}" 
+                                   FontSize="12" 
+                                   TextColor="#6B7280"
+                                   Margin="0,4,0,0" />
+
+                            <StackLayout Grid.Row="0" Grid.Column="2" Grid.RowSpan="3" 
+                                        VerticalOptions="Center"
+                                        Spacing="8">
+                                <Border BackgroundColor="{Binding EstOuverte, Converter={StaticResource BoolToColorConverter}}"
+                                        Opacity="0.2"
+                                        Padding="10,5"
+                                        StrokeThickness="0">
+                                    <Border.StrokeShape>
+                                        <RoundRectangle CornerRadius="8" />
+                                    </Border.StrokeShape>
+                                    <Label Text="{Binding Statut}" 
+                                           FontSize="13" 
+                                           FontAttributes="Bold"
+                                           TextColor="{Binding EstOuverte, Converter={StaticResource BoolToColorConverter}}"
+                                           HorizontalOptions="Center" />
+                                </Border>
+                                
+                                <Border BackgroundColor="{Binding EstOuverte, Converter={StaticResource BoolToToggleColorConverter}}"
+                                        StrokeThickness="0"
+                                        Padding="14,8">
+                                    <Border.StrokeShape>
+                                        <RoundRectangle CornerRadius="10" />
+                                    </Border.StrokeShape>
+                                    <Border.GestureRecognizers>
+                                        <TapGestureRecognizer Command="{Binding Source={RelativeSource AncestorType={x:Type ContentPage}}, Path=BindingContext.ToggleDoorCommand}"
+                                                             CommandParameter="{Binding .}" />
+                                    </Border.GestureRecognizers>
+                                    <Label Text="{Binding EstOuverte, Converter={StaticResource BoolToToggleTextConverter}}" 
+                                           FontSize="12"
+                                           FontAttributes="Bold"
+                                           TextColor="#0F1419"
+                                           HorizontalOptions="Center" />
+                                </Border>
+                            </StackLayout>
+                        </Grid>
+                    </Border>
+                </DataTemplate>
+            </CollectionView.ItemTemplate>
+        </CollectionView>
+    </Grid>
+
+</ContentPage>

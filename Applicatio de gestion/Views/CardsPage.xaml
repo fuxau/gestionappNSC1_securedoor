@@ -1,0 +1,122 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="Applicatio_de_gestion.Views.CardsPage"
+             Title="{Binding Title}">
+
+    <Grid Padding="20" RowSpacing="20">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="*" />
+        </Grid.RowDefinitions>
+
+        <!-- En-tête -->
+        <Frame Grid.Row="0" BackgroundColor="#2196F3" HasShadow="True" CornerRadius="10">
+            <StackLayout Padding="15">
+                <Label Text="📱 Gestion des Cartes NFC" 
+                       FontSize="20" 
+                       FontAttributes="Bold" 
+                       TextColor="White" 
+                       HorizontalOptions="Center" />
+            </StackLayout>
+        </Frame>
+
+        <!-- Section Lecture/Ajout -->
+        <Frame Grid.Row="1" BackgroundColor="LightGray" HasShadow="True" CornerRadius="8">
+            <StackLayout Padding="15" Spacing="10">
+                <Label Text="Nouvelle Carte" FontSize="16" FontAttributes="Bold" />
+                
+                <Grid ColumnSpacing="10">
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="*" />
+                        <ColumnDefinition Width="Auto" />
+                    </Grid.ColumnDefinitions>
+                    
+                    <Entry Grid.Column="0" 
+                           Placeholder="UID de la carte" 
+                           Text="{Binding NewCardUid}" />
+                    
+                    <Button Grid.Column="1" 
+                            Text="📖 Lire" 
+                            BackgroundColor="#4CAF50" 
+                            TextColor="White"
+                            Command="{Binding ReadCardCommand}"
+                            IsEnabled="{Binding IsReading, Converter={StaticResource InvertedBoolConverter}}" />
+                </Grid>
+                
+                <Entry Placeholder="Nom de l'utilisateur" Text="{Binding SelectedUserName}" />
+                
+                <Button Text="➕ Ajouter Carte" 
+                        BackgroundColor="#2196F3" 
+                        TextColor="White"
+                        Command="{Binding AddCardCommand}" />
+            </StackLayout>
+        </Frame>
+
+        <!-- Statut -->
+        <Frame Grid.Row="2" BackgroundColor="#FFF3E0" HasShadow="True" CornerRadius="8">
+            <Label Text="{Binding StatusMessage}" 
+                   FontSize="14" 
+                   HorizontalOptions="Center"
+                   Padding="10" />
+        </Frame>
+
+        <!-- Liste des cartes -->
+        <CollectionView Grid.Row="3" ItemsSource="{Binding Cards}">
+            <CollectionView.ItemTemplate>
+                <DataTemplate>
+                    <Grid Padding="0,5">
+                        <Frame BackgroundColor="White" HasShadow="True" CornerRadius="8">
+                            <Grid Padding="15" ColumnSpacing="10">
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition Width="*" />
+                                    <ColumnDefinition Width="Auto" />
+                                    <ColumnDefinition Width="Auto" />
+                                </Grid.ColumnDefinitions>
+                                <Grid.RowDefinitions>
+                                    <RowDefinition Height="Auto" />
+                                    <RowDefinition Height="Auto" />
+                                    <RowDefinition Height="Auto" />
+                                </Grid.RowDefinitions>
+
+                                <Label Grid.Row="0" Grid.Column="0" 
+                                       Text="{Binding User.Prenom}" 
+                                       FontSize="16" 
+                                       FontAttributes="Bold" />
+                                
+                                <Label Grid.Row="1" Grid.Column="0" 
+                                       Text="{Binding Uid}" 
+                                       FontSize="14" 
+                                       TextColor="Gray" />
+                                
+                                <Label Grid.Row="2" Grid.Column="0" 
+                                       Text="{Binding TypeCarte}" 
+                                       FontSize="12" 
+                                       TextColor="DarkGray" />
+
+                                <Button Grid.Row="0" Grid.Column="1" Grid.RowSpan="3"
+                                        Text="✏️ Écrire" 
+                                        BackgroundColor="#FF9800" 
+                                        TextColor="White"
+                                        VerticalOptions="Center"
+                                        Command="{Binding Source={RelativeSource AncestorType={x:Type ContentPage}}, Path=BindingContext.WriteCardCommand}"
+                                        CommandParameter="{Binding .}" />
+
+                                <Button Grid.Row="0" Grid.Column="2" Grid.RowSpan="3"
+                                        Text="🗑️" 
+                                        BackgroundColor="#F44336" 
+                                        TextColor="White"
+                                        VerticalOptions="Center"
+                                        Command="{Binding Source={RelativeSource AncestorType={x:Type ContentPage}}, Path=BindingContext.DeleteCardCommand}"
+                                        CommandParameter="{Binding .}" />
+                            </Grid>
+                        </Frame>
+                    </Grid>
+                </DataTemplate>
+            </CollectionView.ItemTemplate>
+        </CollectionView>
+    </Grid>
+
+</ContentPage>
