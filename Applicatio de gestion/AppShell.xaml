@@ -29,4 +29,11 @@
             Route="doors" />
     </FlyoutItem>
 
+    <FlyoutItem Title="Débogage" Icon="settings.png">
+        <ShellContent
+            Title="Logs"
+            ContentTemplate="{DataTemplate views:LogsPage}"
+            Route="logs" />
+    </FlyoutItem>
+
 </Shell>

@@ -4,9 +4,9 @@ namespace Applicatio_de_gestion.Views;
 
 public partial class DoorsPage : ContentPage
 {
-    public DoorsPage()
+    public DoorsPage(DoorsViewModel viewModel)
     {
         InitializeComponent();
-        BindingContext = new DoorsViewModel();
+        BindingContext = viewModel;
     }
 }

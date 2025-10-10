@@ -4,9 +4,9 @@ namespace Applicatio_de_gestion.Views;
 
 public partial class CardsPage : ContentPage
 {
-    public CardsPage()
+    public CardsPage(CardsViewModel viewModel)
     {
         InitializeComponent();
-        BindingContext = new CardsViewModel();
+        BindingContext = viewModel;
     }
 }

@@ -1,15 +1,20 @@
 using System.Collections.ObjectModel;
 using System.Windows.Input;
 using Applicatio_de_gestion.Models;
+using Applicatio_de_gestion.Models.DTOs;
+using Applicatio_de_gestion.Services;
 
 namespace Applicatio_de_gestion.ViewModels
 {
     public class UsersViewModel : BaseViewModel
     {
         private ObservableCollection<User> _allUsers;
+        private readonly PersonneService _personneService;
+        private System.Timers.Timer? _refreshTimer;
         
-        public UsersViewModel()
+        public UsersViewModel(PersonneService personneService)
         {
+            _personneService = personneService;
             Title = "Gestion des Utilisateurs";
             _allUsers = new ObservableCollection<User>();
             Users = new ObservableCollection<User>();
@@ -21,8 +26,13 @@ namespace Applicatio_de_gestion.ViewModels
             CloseAddUserModalCommand = new Command(() => CloseAddUserModal());
             ReadNFCCommand = new Command(async () => await ReadNFC());
             AssignCardCommand = new Command<User>(async (user) => await AssignCard(user));
+            RefreshCommand = new Command(async () => await LoadUsersFromApi());
             
-            LoadUsers();
+            // Chargement initial depuis l'API
+            _ = LoadUsersFromApi();
+            
+            // Configuration du rafraîchissement automatique toutes les 30 secondes
+            SetupAutoRefresh();
         }
 
         public ObservableCollection<User> Users { get; }
@@ -96,6 +106,34 @@ namespace Applicatio_de_gestion.ViewModels
             set => SetProperty(ref _statusMessage, value);
         }
 
+        private bool _isConnectedToApi = false;
+        public bool IsConnectedToApi
+        {
+            get => _isConnectedToApi;
+            set => SetProperty(ref _isConnectedToApi, value);
+        }
+
+        private string _connectionStatus = "Déconnecté";
+        public string ConnectionStatus
+        {
+            get => _connectionStatus;
+            set => SetProperty(ref _connectionStatus, value);
+        }
+
+        private string _newUserEmail = string.Empty;
+        public string NewUserEmail
+        {
+            get => _newUserEmail;
+            set => SetProperty(ref _newUserEmail, value);
+        }
+
+        private string _newUserTelephone = string.Empty;
+        public string NewUserTelephone
+        {
+            get => _newUserTelephone;
+            set => SetProperty(ref _newUserTelephone, value);
+        }
+
         public ICommand AddUserCommand { get; }
         public ICommand DeleteUserCommand { get; }
         public ICommand EditUserCommand { get; }
@@ -103,38 +141,69 @@ namespace Applicatio_de_gestion.ViewModels
         public ICommand CloseAddUserModalCommand { get; }
         public ICommand ReadNFCCommand { get; }
         public ICommand AssignCardCommand { get; }
+        public ICommand RefreshCommand { get; }
 
-        private void LoadUsers()
+        /// <summary>
+        /// Configure le rafraîchissement automatique toutes les 30 secondes
+        /// </summary>
+        private void SetupAutoRefresh()
         {
-            // Données de démonstration
-            _allUsers.Add(new User 
-            { 
-                Id = 1, 
-                Nom = "Dupont", 
-                Prenom = "Jean",
-                AccesNecessaire = "Niveau 1",
-                UidCarte = "04:52:7A:B2:3C:80"
-            });
-            
-            _allUsers.Add(new User 
-            { 
-                Id = 2, 
-                Nom = "Martin", 
-                Prenom = "Marie",
-                AccesNecessaire = "Niveau 2",
-                UidCarte = "04:A3:2B:C1:5D:90"
-            });
-            
-            _allUsers.Add(new User 
-            { 
-                Id = 3, 
-                Nom = "Durand", 
-                Prenom = "Pierre",
-                AccesNecessaire = "Niveau 3",
-                UidCarte = null
-            });
-            
-            FilterUsers();
+            _refreshTimer = new System.Timers.Timer(30000); // 30 secondes
+            _refreshTimer.Elapsed += async (sender, e) => await LoadUsersFromApi();
+            _refreshTimer.AutoReset = true;
+            _refreshTimer.Start();
+        }
+
+        /// <summary>
+        /// Charge les utilisateurs depuis l'API
+        /// </summary>
+        private async Task LoadUsersFromApi()
+        {
+            if (IsBusy) return;
+
+            try
+            {
+                IsBusy = true;
+                ConnectionStatus = "Connexion en cours...";
+                
+                System.Diagnostics.Debug.WriteLine($"[UsersViewModel] Début chargement depuis API...");
+
+                var response = await _personneService.GetAllPersonnesAsync();
+                
+                System.Diagnostics.Debug.WriteLine($"[UsersViewModel] Réponse reçue - Success: {response.Success}");
+
+                if (response.Success && response.Data != null)
+                {
+                    _allUsers.Clear();
+                    foreach (var user in response.Data)
+                    {
+                        _allUsers.Add(user);
+                    }
+                    FilterUsers();
+                    
+                    IsConnectedToApi = true;
+                    ConnectionStatus = $"✅ Connecté - {_allUsers.Count} utilisateurs";
+                    
+                    // Notification de succès (toast)
+                    await ShowToast("Données synchronisées avec succès", false);
+                }
+                else
+                {
+                    IsConnectedToApi = false;
+                    ConnectionStatus = $"❌ Erreur: {response.ErrorMessage}";
+                    await ShowToast($"Erreur: {response.ErrorMessage}", true);
+                }
+            }
+            catch (Exception ex)
+            {
+                IsConnectedToApi = false;
+                ConnectionStatus = $"❌ Erreur de connexion";
+                await ShowToast($"Erreur de connexion: {ex.Message}", true);
+            }
+            finally
+            {
+                IsBusy = false;
+            }
         }
 
         private void FilterUsers()
@@ -160,8 +229,25 @@ namespace Applicatio_de_gestion.ViewModels
             NewUserNom = string.Empty;
             NewUserPrenom = string.Empty;
             NewUserAcces = string.Empty;
+            NewUserEmail = string.Empty;
+            NewUserTelephone = string.Empty;
             CardUid = string.Empty;
             StatusMessage = "Prêt à lire une carte";
+        }
+
+        /// <summary>
+        /// Affiche une notification toast (simulée avec DisplayAlert pour MAUI)
+        /// </summary>
+        private async Task ShowToast(string message, bool isError)
+        {
+            await MainThread.InvokeOnMainThreadAsync(async () =>
+            {
+                if (Application.Current?.MainPage != null)
+                {
+                    var title = isError ? "❌ Erreur" : "✅ Succès";
+                    await Application.Current.MainPage.DisplayAlert(title, message, "OK");
+                }
+            });
         }
 
         private async Task ReadNFC()
@@ -206,25 +292,47 @@ namespace Applicatio_de_gestion.ViewModels
                 string.IsNullOrWhiteSpace(NewUserPrenom) || 
                 string.IsNullOrWhiteSpace(NewUserAcces))
             {
-                await Application.Current.MainPage.DisplayAlert("Erreur", "Veuillez remplir tous les champs", "OK");
+                await ShowToast("Veuillez remplir tous les champs obligatoires", true);
                 return;
             }
 
-            var newUser = new User
+            try
             {
-                Id = _allUsers.Count + 1,
-                Nom = NewUserNom,
-                Prenom = NewUserPrenom,
-                AccesNecessaire = NewUserAcces,
-                UidCarte = string.IsNullOrWhiteSpace(CardUid) ? null : CardUid
-            };
+                IsBusy = true;
 
-            _allUsers.Add(newUser);
-            FilterUsers();
-            
-            CloseAddUserModal();
+                var createDto = new CreatePersonneDto
+                {
+                    Nom = NewUserNom,
+                    Prenom = NewUserPrenom,
+                    TypePersonne = NewUserAcces,
+                    UidCarte = string.IsNullOrWhiteSpace(CardUid) ? null : CardUid,
+                    Email = string.IsNullOrWhiteSpace(NewUserEmail) ? null : NewUserEmail,
+                    Telephone = string.IsNullOrWhiteSpace(NewUserTelephone) ? null : NewUserTelephone
+                };
 
-            await Application.Current.MainPage.DisplayAlert("Succès", "Utilisateur ajouté avec succès", "OK");
+                var response = await _personneService.CreatePersonneAsync(createDto);
+
+                if (response.Success)
+                {
+                    await ShowToast($"✅ {NewUserPrenom} {NewUserNom} ajouté(e) avec succès", false);
+                    CloseAddUserModal();
+                    
+                    // Recharger la liste depuis l'API
+                    await LoadUsersFromApi();
+                }
+                else
+                {
+                    await ShowToast($"❌ Erreur: {response.ErrorMessage}", true);
+                }
+            }
+            catch (Exception ex)
+            {
+                await ShowToast($"❌ Erreur: {ex.Message}", true);
+            }
+            finally
+            {
+                IsBusy = false;
+            }
         }
 
         private async Task DeleteUser(User user)

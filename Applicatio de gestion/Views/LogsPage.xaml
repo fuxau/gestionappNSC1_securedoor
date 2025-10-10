@@ -1,0 +1,47 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="Applicatio_de_gestion.Views.LogsPage"
+             Title="Logs de débogage">
+    
+    <ScrollView>
+        <VerticalStackLayout Padding="20" Spacing="10">
+            
+            <Label Text="📋 Logs de l'application"
+                   FontSize="24"
+                   FontAttributes="Bold"
+                   Margin="0,0,0,20"/>
+            
+            <Label Text="Fichier de logs :"
+                   FontAttributes="Bold"/>
+            
+            <Label x:Name="LogFilePathLabel"
+                   TextColor="Gray"
+                   FontSize="12"/>
+            
+            <Button Text="🔄 Rafraîchir les logs"
+                    Clicked="OnRefreshClicked"
+                    Margin="0,10,0,10"/>
+            
+            <Button Text="📋 Copier les logs"
+                    Clicked="OnCopyClicked"
+                    Margin="0,0,0,20"/>
+            
+            <Frame BorderColor="LightGray"
+                   CornerRadius="5"
+                   Padding="10"
+                   HasShadow="False">
+                
+                <ScrollView MaximumHeightRequest="500">
+                    <Label x:Name="LogsLabel"
+                           FontFamily="Courier New"
+                           FontSize="12"
+                           TextColor="Black"/>
+                </ScrollView>
+                
+            </Frame>
+            
+        </VerticalStackLayout>
+    </ScrollView>
+    
+</ContentPage>

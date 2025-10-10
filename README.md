@@ -90,21 +90,23 @@ Cette application fournit une interface utilisateur complète en architecture MV
    dotnet run --framework net9.0-maccatalyst
    ```
 
-## 🔮 Futures Intégrations
+## 🔮 Intégrations
 
-L'application est préparée pour les intégrations suivantes :
+### ✅ API (IApiService) - **IMPLÉMENTÉE**
+- ✅ Communication avec l'API NSC1
+- ✅ Authentification JWT automatique
+- ✅ Synchronisation des données en temps réel
+- ✅ Gestion des erreurs réseau avec notifications
+- ✅ Rafraîchissement automatique toutes les 30 secondes
+- ✅ Récupération de la liste des personnes
+- ✅ Création de nouvelles personnes
+- 📄 Voir [API_INTEGRATION.md](Applicatio%20de%20gestion/API_INTEGRATION.md) pour plus de détails
 
-### 📡 NFC (INFCService)
+### 📡 NFC (INFCService) - **À IMPLÉMENTER**
 - Support du lecteur SL500A-USB
 - Lecture/écriture de cartes MIFARE
 - Détection automatique des cartes
 - Gestion des événements NFC
-
-### 🌐 API (IApiService)
-- Communication avec serveurs externes
-- Authentification sécurisée
-- Synchronisation des données
-- Gestion des erreurs réseau
 
 ### 📨 MQTT (IMqttService)
 - Communication IoT en temps réel

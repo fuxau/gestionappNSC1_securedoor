@@ -4,9 +4,9 @@ namespace Applicatio_de_gestion.Views;
 
 public partial class UsersPage : ContentPage
 {
-    public UsersPage()
+    public UsersPage(UsersViewModel viewModel)
     {
         InitializeComponent();
-        BindingContext = new UsersViewModel();
+        BindingContext = viewModel;
     }
 }
