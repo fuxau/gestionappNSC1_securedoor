@@ -90,25 +90,32 @@ namespace Applicatio_de_gestion.Services
         {
             try
             {
-                var success = await _apiService.PostAsync("/personnes", createDto);
+                LogService.Log($"[PersonneService] Création d'une personne: {createDto.Prenom} {createDto.Nom}");
+                
+                var success = await _apiService.PostAsync("personnes", createDto);
                 
                 if (success)
                 {
+                    LogService.Log($"[PersonneService] ✅ Personne créée avec succès");
                     return ApiResponse<int>.SuccessResponse(0, 201);
                 }
 
+                LogService.Log($"[PersonneService] ❌ Échec de la création");
                 return ApiResponse<int>.ErrorResponse("Échec de la création de la personne");
             }
             catch (UnauthorizedAccessException ex)
             {
+                LogService.Log($"[PersonneService] ❌ Erreur auth: {ex.Message}");
                 return ApiResponse<int>.ErrorResponse($"Erreur d'authentification: {ex.Message}", 401);
             }
             catch (HttpRequestException ex)
             {
+                LogService.Log($"[PersonneService] ❌ Erreur réseau: {ex.Message}");
                 return ApiResponse<int>.ErrorResponse($"Erreur réseau: {ex.Message}", 500);
             }
             catch (Exception ex)
             {
+                LogService.Log($"[PersonneService] ❌ Erreur: {ex.GetType().Name} - {ex.Message}");
                 return ApiResponse<int>.ErrorResponse($"Erreur: {ex.Message}", 500);
             }
         }

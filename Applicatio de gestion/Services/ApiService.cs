@@ -236,12 +236,30 @@ namespace Applicatio_de_gestion.Services
                     throw new UnauthorizedAccessException("Impossible de s'authentifier à l'API");
                 }
 
+                LogService.Log($"[API] POST {endpoint}");
+                LogService.Log($"[API] Data: {JsonSerializer.Serialize(data)}");
+                
                 var response = await _httpClient.PostAsJsonAsync(endpoint, data);
+                
+                LogService.Log($"[API] Status Code: {response.StatusCode}");
+                
+                if (!response.IsSuccessStatusCode)
+                {
+                    var errorContent = await response.Content.ReadAsStringAsync();
+                    LogService.Log($"[API] ❌ Erreur {response.StatusCode}: {errorContent}");
+                }
+                else
+                {
+                    var content = await response.Content.ReadAsStringAsync();
+                    LogService.Log($"[API] ✅ Réponse: {content}");
+                }
+                
                 return response.IsSuccessStatusCode;
             }
             catch (Exception ex)
             {
-                System.Diagnostics.Debug.WriteLine($"Erreur POST {endpoint}: {ex.Message}");
+                LogService.Log($"[API] ❌ Exception POST {endpoint}: {ex.GetType().Name}");
+                LogService.Log($"[API] Message: {ex.Message}");
                 throw;
             }
         }
