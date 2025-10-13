@@ -38,6 +38,7 @@ namespace Applicatio_de_gestion.ViewModels
             RefreshCommand = new Command(async () => await LoadUsersFromApi());
             CloseEditUserModalCommand = new Command(() => CloseEditUserModal());
             SaveEditUserCommand = new Command(async () => await SaveEditUser());
+            ReadNFCForEditCommand = new Command(async () => await ReadNFCForEdit());
             
             // Chargement initial depuis l'API
             _ = LoadUsersFromApi();
@@ -201,6 +202,20 @@ namespace Applicatio_de_gestion.ViewModels
             set => SetProperty(ref _editUserId, value);
         }
 
+        private bool _isReadingForEdit = false;
+        public bool IsReadingForEdit
+        {
+            get => _isReadingForEdit;
+            set => SetProperty(ref _isReadingForEdit, value);
+        }
+
+        private string _statusMessageForEdit = "Prêt à lire une carte";
+        public string StatusMessageForEdit
+        {
+            get => _statusMessageForEdit;
+            set => SetProperty(ref _statusMessageForEdit, value);
+        }
+
         public ICommand AddUserCommand { get; }
         public ICommand DeleteUserCommand { get; }
         public ICommand EditUserCommand { get; }
@@ -211,6 +226,7 @@ namespace Applicatio_de_gestion.ViewModels
         public ICommand RefreshCommand { get; }
         public ICommand CloseEditUserModalCommand { get; }
         public ICommand SaveEditUserCommand { get; }
+        public ICommand ReadNFCForEditCommand { get; }
 
         /// <summary>
         /// Configure le rafraîchissement automatique toutes les 30 secondes
@@ -614,6 +630,8 @@ namespace Applicatio_de_gestion.ViewModels
             EditUserEmail = string.Empty;
             EditUserTelephone = string.Empty;
             EditUserCardUid = string.Empty;
+            IsReadingForEdit = false;
+            StatusMessageForEdit = "Prêt à lire une carte";
         }
 
         private async Task SaveEditUser()
@@ -658,6 +676,109 @@ namespace Applicatio_de_gestion.ViewModels
             finally
             {
                 IsBusy = false;
+            }
+        }
+
+        private async Task ReadNFCForEdit()
+        {
+            IsReadingForEdit = true;
+            StatusMessageForEdit = "🔌 Connexion au lecteur RFID...";
+            
+            try
+            {
+                if (_lecteurRfid == null)
+                {
+                    _lecteurRfid = new LecteurRfid { Port = 5, Baud = 19200 };
+                }
+
+                if (!_lecteurRfid.bConnectedDevice)
+                {
+                    int statusConnection = _lecteurRfid.connectionRs();
+                    
+                    if (statusConnection != 0)
+                    {
+                        StatusMessageForEdit = $"❌ Erreur de connexion au lecteur (code: {statusConnection})";
+                        IsReadingForEdit = false;
+                        
+                        await MainThread.InvokeOnMainThreadAsync(async () =>
+                        {
+                            if (Application.Current?.MainPage != null)
+                            {
+                                await Application.Current.MainPage.DisplayAlert(
+                                    "Erreur de connexion",
+                                    $"Impossible de se connecter au lecteur RFID.\n\nCode d'erreur: {statusConnection}\n\nVérifiez:\n- Le lecteur est branché\n- Le port COM est correct (actuellement COM{_lecteurRfid.Port})\n- MasterRD.dll est présent",
+                                    "OK");
+                            }
+                        });
+                        
+                        return;
+                    }
+                    
+                    StatusMessageForEdit = "✅ Lecteur connecté";
+                    await Task.Delay(500); // Petite pause pour montrer le message
+                }
+
+                // Lecture de la carte
+                StatusMessageForEdit = "📖 Approchez la carte NFC du lecteur...";
+                
+                var result = await _lecteurRfid.GetCardID();
+                
+                if (result.Success)
+                {
+                    EditUserCardUid = result.CardId ?? string.Empty;
+                    StatusMessageForEdit = "✅ Carte NFC lue avec succès!";
+                    
+                    await MainThread.InvokeOnMainThreadAsync(async () =>
+                    {
+                        if (Application.Current?.MainPage != null)
+                        {
+                            await Application.Current.MainPage.DisplayAlert(
+                                "✅ Carte détectée",
+                                $"UID: {result.CardId}",
+                                "OK");
+                        }
+                    });
+                }
+                else
+                {
+                    StatusMessageForEdit = $"⚠️ {result.ErrorMessage}";
+                    
+                    // N'afficher une alerte que si ce n'est pas juste "carte absente"
+                    if (result.StatusCode != 20)
+                    {
+                        await MainThread.InvokeOnMainThreadAsync(async () =>
+                        {
+                            if (Application.Current?.MainPage != null)
+                            {
+                                await Application.Current.MainPage.DisplayAlert(
+                                    "Erreur de lecture",
+                                    result.ErrorMessage,
+                                    "OK");
+                            }
+                        });
+                    }
+                }
+            }
+            catch (Exception ex)
+            {
+                StatusMessageForEdit = $"❌ Erreur: {ex.Message}";
+                
+                System.Diagnostics.Debug.WriteLine($"[ReadNFCForEdit] Exception: {ex.Message}");
+                
+                await MainThread.InvokeOnMainThreadAsync(async () =>
+                {
+                    if (Application.Current?.MainPage != null)
+                    {
+                        await Application.Current.MainPage.DisplayAlert(
+                            "Erreur",
+                            $"Une erreur s'est produite:\n{ex.Message}\n\nVérifiez que MasterRD.dll est présent dans le dossier de l'application.",
+                            "OK");
+                    }
+                });
+            }
+            finally
+            {
+                IsReadingForEdit = false;
             }
         }
     }

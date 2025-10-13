@@ -417,26 +417,72 @@
                                    BackgroundColor="Transparent" />
                         </Border>
                         
-                        <!-- Info carte NFC actuelle -->
-                        <Border BackgroundColor="#00D9FF15" 
-                                Stroke="#00D9FF40"
-                                StrokeThickness="1"
-                                Padding="14,10">
-                            <Border.StrokeShape>
-                                <RoundRectangle CornerRadius="12" />
-                            </Border.StrokeShape>
-                            <HorizontalStackLayout Spacing="8">
-                                <Label Text="💳 Carte actuelle:" 
-                                       FontSize="13" 
+                        <!-- Section Carte NFC dark -->
+                        <StackLayout Spacing="12" Margin="0,8,0,0">
+                            <Label Text="📱 Carte NFC (optionnel)" 
+                                   FontSize="15" 
+                                   FontAttributes="Bold"
+                                   TextColor="#FFFFFF"
+                                   Margin="0,4,0,0" />
+                            
+                            <!-- Champ UID de la carte -->
+                            <Border BackgroundColor="#00D9FF15" 
+                                    Stroke="#00D9FF40"
+                                    StrokeThickness="1"
+                                    Padding="14,8">
+                                <Border.StrokeShape>
+                                    <RoundRectangle CornerRadius="12" />
+                                </Border.StrokeShape>
+                                <Entry Placeholder="UID de la carte (optionnel)" 
+                                       Text="{Binding EditUserCardUid}"
+                                       FontSize="15"
                                        TextColor="#00D9FF"
-                                       VerticalOptions="Center" />
-                                <Label Text="{Binding EditUserCardUid, TargetNullValue='Non assignée'}" 
+                                       PlaceholderColor="#6B7280"
+                                       BackgroundColor="Transparent"
+                                       IsReadOnly="True" />
+                            </Border>
+                            
+                            <!-- Bouton Lire Carte NFC -->
+                            <Border BackgroundColor="#00D9FF"
+                                    StrokeThickness="0"
+                                    HeightRequest="50">
+                                <Border.StrokeShape>
+                                    <RoundRectangle CornerRadius="12" />
+                                </Border.StrokeShape>
+                                <Border.GestureRecognizers>
+                                    <TapGestureRecognizer Command="{Binding ReadNFCForEditCommand}" />
+                                </Border.GestureRecognizers>
+                                <HorizontalStackLayout HorizontalOptions="Center" 
+                                                      VerticalOptions="Center"
+                                                      Spacing="10">
+                                    <Label Text="📖" 
+                                           FontSize="20"
+                                           VerticalOptions="Center" />
+                                    <Label Text="Lire une carte NFC" 
+                                           FontSize="16"
+                                           FontAttributes="Bold"
+                                           TextColor="#0F1419"
+                                           VerticalOptions="Center" />
+                                    <ActivityIndicator IsRunning="{Binding IsReadingForEdit}"
+                                                      IsVisible="{Binding IsReadingForEdit}"
+                                                      Color="#0F1419"
+                                                      VerticalOptions="Center" />
+                                </HorizontalStackLayout>
+                            </Border>
+                            
+                            <!-- Statut de lecture -->
+                            <Border BackgroundColor="#FF9F0A20" 
+                                    StrokeThickness="0"
+                                    Padding="12,10">
+                                <Border.StrokeShape>
+                                    <RoundRectangle CornerRadius="10" />
+                                </Border.StrokeShape>
+                                <Label Text="{Binding StatusMessageForEdit}" 
                                        FontSize="13" 
-                                       FontAttributes="Bold"
-                                       TextColor="#00D9FF"
-                                       VerticalOptions="Center" />
-                            </HorizontalStackLayout>
-                        </Border>
+                                       TextColor="#FF9F0A"
+                                       HorizontalOptions="Center" />
+                            </Border>
+                        </StackLayout>
                         
                         <!-- Bouton Modifier -->
                         <Border BackgroundColor="#FF9F0A"

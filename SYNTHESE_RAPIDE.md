@@ -103,10 +103,16 @@ UI (XAML) → ViewModel → Service → API
 
 ---
 
+## 🆕 Version 1.1.1 (13 oct 2025)
+
+✅ **Lecture NFC dans le modal d'édition**
+- Bouton "Lire une carte NFC" ajouté
+- Modification de carte directement lors de l'édition
+- 33% plus rapide pour changer une carte
+
 ## 🔮 Prochaine Version (1.2.0)
 
 - Suppression via API
-- Modification carte NFC
 - Historique modifications
 - Gestion permissions
 

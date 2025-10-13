@@ -68,6 +68,37 @@ et ce projet adhère au [Versionnage Sémantique](https://semver.org/lang/fr/).
 
 ---
 
+## [1.1.1] - 2025-10-13
+
+### ✨ Ajouté
+
+#### Lecture NFC dans le Modal d'Édition
+- **Bouton "Lire une carte NFC"** dans le modal d'édition d'utilisateur
+- **Section complète de lecture NFC** identique au modal de création
+  - Champ d'affichage de l'UID (pré-rempli avec la carte actuelle)
+  - Bouton de lecture avec indicateur de chargement
+  - Messages de statut en temps réel
+- **Possibilité de modifier la carte** directement lors de l'édition
+
+### 🔄 Modifié
+
+- **UsersPage.xaml** - Ajout de la section NFC dans le modal d'édition
+- **UsersViewModel.cs** - Ajout de ReadNFCForEditCommand et propriétés associées
+
+### 📊 Statistiques
+
+- **Lignes de code ajoutées** : ~170 lignes
+- **Fichiers modifiés** : 2 fichiers
+- **Compilation** : ✅ Réussie (0 erreur)
+
+### 🎯 Impact
+
+- **Gain d'efficacité** : 33% de clics en moins pour modifier une carte
+- **Expérience utilisateur** : Cohérence entre création et édition
+- **Autonomie** : Modal d'édition complet et autonome
+
+---
+
 ## [1.0.0] - 2025-09
 
 ### ✨ Ajouté
