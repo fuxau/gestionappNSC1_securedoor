@@ -1,0 +1,209 @@
+{
+  "Version": 1,
+  "WorkspaceRootPath": "C:\\Users\\SLAB28\\source\\repos\\gestionappNSC1_securedoorqsdqsd\\",
+  "Documents": [
+    {
+      "AbsoluteMoniker": "D:0:0:{1EFF4505-9391-4817-9C56-C552ADC869AA}|Applicatio de gestion\\Applicatio de gestion.csproj|c:\\users\\slab28\\source\\repos\\gestionappnsc1_securedoorqsdqsd\\applicatio de gestion\\viewmodels\\rfidexampleviewmodel.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{1EFF4505-9391-4817-9C56-C552ADC869AA}|Applicatio de gestion\\Applicatio de gestion.csproj|solutionrelative:applicatio de gestion\\viewmodels\\rfidexampleviewmodel.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{1EFF4505-9391-4817-9C56-C552ADC869AA}|Applicatio de gestion\\Applicatio de gestion.csproj|c:\\users\\slab28\\source\\repos\\gestionappnsc1_securedoorqsdqsd\\applicatio de gestion\\rfid\\lecteurrfid.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{1EFF4505-9391-4817-9C56-C552ADC869AA}|Applicatio de gestion\\Applicatio de gestion.csproj|solutionrelative:applicatio de gestion\\rfid\\lecteurrfid.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{1EFF4505-9391-4817-9C56-C552ADC869AA}|Applicatio de gestion\\Applicatio de gestion.csproj|c:\\users\\slab28\\source\\repos\\gestionappnsc1_securedoorqsdqsd\\applicatio de gestion\\viewmodels\\usersviewmodel.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{1EFF4505-9391-4817-9C56-C552ADC869AA}|Applicatio de gestion\\Applicatio de gestion.csproj|solutionrelative:applicatio de gestion\\viewmodels\\usersviewmodel.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{1EFF4505-9391-4817-9C56-C552ADC869AA}|Applicatio de gestion\\Applicatio de gestion.csproj|c:\\users\\slab28\\source\\repos\\gestionappnsc1_securedoorqsdqsd\\applicatio de gestion\\interfaces\\irfidservice.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{1EFF4505-9391-4817-9C56-C552ADC869AA}|Applicatio de gestion\\Applicatio de gestion.csproj|solutionrelative:applicatio de gestion\\interfaces\\irfidservice.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{1EFF4505-9391-4817-9C56-C552ADC869AA}|Applicatio de gestion\\Applicatio de gestion.csproj|c:\\users\\slab28\\source\\repos\\gestionappnsc1_securedoorqsdqsd\\applicatio de gestion\\rfid\\carte.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{1EFF4505-9391-4817-9C56-C552ADC869AA}|Applicatio de gestion\\Applicatio de gestion.csproj|solutionrelative:applicatio de gestion\\rfid\\carte.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|C:\\Users\\SLAB28\\Downloads\\Carte.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{1EFF4505-9391-4817-9C56-C552ADC869AA}|Applicatio de gestion\\Applicatio de gestion.csproj|c:\\users\\slab28\\source\\repos\\gestionappnsc1_securedoorqsdqsd\\applicatio de gestion\\applicatio de gestion.csproj||{FA3CD31E-987B-443A-9B81-186104E8DAC1}|",
+      "RelativeMoniker": "D:0:0:{1EFF4505-9391-4817-9C56-C552ADC869AA}|Applicatio de gestion\\Applicatio de gestion.csproj|solutionrelative:applicatio de gestion\\applicatio de gestion.csproj||{FA3CD31E-987B-443A-9B81-186104E8DAC1}|"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{1EFF4505-9391-4817-9C56-C552ADC869AA}|Applicatio de gestion\\Applicatio de gestion.csproj|c:\\users\\slab28\\source\\repos\\gestionappnsc1_securedoorqsdqsd\\applicatio de gestion\\rfid\\readme.md||{EFC0BB08-EA7D-40C6-A696-C870411A895B}",
+      "RelativeMoniker": "D:0:0:{1EFF4505-9391-4817-9C56-C552ADC869AA}|Applicatio de gestion\\Applicatio de gestion.csproj|solutionrelative:applicatio de gestion\\rfid\\readme.md||{EFC0BB08-EA7D-40C6-A696-C870411A895B}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{1EFF4505-9391-4817-9C56-C552ADC869AA}|Applicatio de gestion\\Applicatio de gestion.csproj|c:\\users\\slab28\\source\\repos\\gestionappnsc1_securedoorqsdqsd\\applicatio de gestion\\services\\rfidservice.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{1EFF4505-9391-4817-9C56-C552ADC869AA}|Applicatio de gestion\\Applicatio de gestion.csproj|solutionrelative:applicatio de gestion\\services\\rfidservice.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{1EFF4505-9391-4817-9C56-C552ADC869AA}|Applicatio de gestion\\Applicatio de gestion.csproj|c:\\users\\slab28\\source\\repos\\gestionappnsc1_securedoorqsdqsd\\applicatio de gestion\\rfid\\changelog.md||{EFC0BB08-EA7D-40C6-A696-C870411A895B}",
+      "RelativeMoniker": "D:0:0:{1EFF4505-9391-4817-9C56-C552ADC869AA}|Applicatio de gestion\\Applicatio de gestion.csproj|solutionrelative:applicatio de gestion\\rfid\\changelog.md||{EFC0BB08-EA7D-40C6-A696-C870411A895B}"
+    }
+  ],
+  "DocumentGroupContainers": [
+    {
+      "Orientation": 0,
+      "VerticalTabListWidth": 256,
+      "DocumentGroups": [
+        {
+          "DockedWidth": 200,
+          "SelectedChildIndex": 6,
+          "Children": [
+            {
+              "$type": "Bookmark",
+              "Name": "ST:0:0:{40ea2e6b-2121-4bb8-a43e-c83c04b51041}"
+            },
+            {
+              "$type": "Bookmark",
+              "Name": "ST:0:0:{3ae79031-e1bc-11d0-8f78-00a0c9110057}"
+            },
+            {
+              "$type": "Bookmark",
+              "Name": "ST:0:0:{c6f34f0d-7ae5-4f3a-be61-fe0c21ae9eb8}"
+            },
+            {
+              "$type": "Bookmark",
+              "Name": "ST:0:0:{cce594b6-0c39-4442-ba28-10c64ac7e89f}"
+            },
+            {
+              "$type": "Bookmark",
+              "Name": "ST:0:0:{1c64b9c2-e352-428e-a56d-0ace190b99a6}"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 2,
+              "Title": "UsersViewModel.cs",
+              "DocumentMoniker": "C:\\Users\\SLAB28\\source\\repos\\gestionappNSC1_securedoorqsdqsd\\Applicatio de gestion\\ViewModels\\UsersViewModel.cs",
+              "RelativeDocumentMoniker": "Applicatio de gestion\\ViewModels\\UsersViewModel.cs",
+              "ToolTip": "C:\\Users\\SLAB28\\source\\repos\\gestionappNSC1_securedoorqsdqsd\\Applicatio de gestion\\ViewModels\\UsersViewModel.cs",
+              "RelativeToolTip": "Applicatio de gestion\\ViewModels\\UsersViewModel.cs",
+              "ViewState": "AgIAAJEBAAAAAAAAAADgv8wBAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-10-13T07:21:05.665Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 0,
+              "Title": "RfidExampleViewModel.cs",
+              "DocumentMoniker": "C:\\Users\\SLAB28\\source\\repos\\gestionappNSC1_securedoorqsdqsd\\Applicatio de gestion\\ViewModels\\RfidExampleViewModel.cs",
+              "RelativeDocumentMoniker": "Applicatio de gestion\\ViewModels\\RfidExampleViewModel.cs",
+              "ToolTip": "C:\\Users\\SLAB28\\source\\repos\\gestionappNSC1_securedoorqsdqsd\\Applicatio de gestion\\ViewModels\\RfidExampleViewModel.cs",
+              "RelativeToolTip": "Applicatio de gestion\\ViewModels\\RfidExampleViewModel.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAABsAAABAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-10-13T07:09:01.074Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 8,
+              "Title": "RfidService.cs",
+              "DocumentMoniker": "C:\\Users\\SLAB28\\source\\repos\\gestionappNSC1_securedoorqsdqsd\\Applicatio de gestion\\Services\\RfidService.cs",
+              "RelativeDocumentMoniker": "Applicatio de gestion\\Services\\RfidService.cs",
+              "ToolTip": "C:\\Users\\SLAB28\\source\\repos\\gestionappNSC1_securedoorqsdqsd\\Applicatio de gestion\\Services\\RfidService.cs",
+              "RelativeToolTip": "Applicatio de gestion\\Services\\RfidService.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAGIAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-10-13T07:08:30.912Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 3,
+              "Title": "IRfidService.cs",
+              "DocumentMoniker": "C:\\Users\\SLAB28\\source\\repos\\gestionappNSC1_securedoorqsdqsd\\Applicatio de gestion\\Interfaces\\IRfidService.cs",
+              "RelativeDocumentMoniker": "Applicatio de gestion\\Interfaces\\IRfidService.cs",
+              "ToolTip": "C:\\Users\\SLAB28\\source\\repos\\gestionappNSC1_securedoorqsdqsd\\Applicatio de gestion\\Interfaces\\IRfidService.cs",
+              "RelativeToolTip": "Applicatio de gestion\\Interfaces\\IRfidService.cs",
+              "ViewState": "AgIAABQAAAAAAAAAAAAUwDIAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-10-13T07:08:19.1Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 7,
+              "Title": "README.md",
+              "DocumentMoniker": "C:\\Users\\SLAB28\\source\\repos\\gestionappNSC1_securedoorqsdqsd\\Applicatio de gestion\\RFID\\README.md",
+              "RelativeDocumentMoniker": "Applicatio de gestion\\RFID\\README.md",
+              "ToolTip": "C:\\Users\\SLAB28\\source\\repos\\gestionappNSC1_securedoorqsdqsd\\Applicatio de gestion\\RFID\\README.md",
+              "RelativeToolTip": "Applicatio de gestion\\RFID\\README.md",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAP0AAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.001818|",
+              "WhenOpened": "2025-10-13T07:07:49.264Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 5,
+              "Title": "Carte.cs",
+              "DocumentMoniker": "C:\\Users\\SLAB28\\Downloads\\Carte.cs",
+              "RelativeDocumentMoniker": "..\\..\\..\\Downloads\\Carte.cs",
+              "ToolTip": "C:\\Users\\SLAB28\\Downloads\\Carte.cs",
+              "RelativeToolTip": "..\\..\\..\\Downloads\\Carte.cs",
+              "ViewState": "AgIAAAMAAAAAAAAAAAAAABIAAAAJAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-10-13T06:57:40.183Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 1,
+              "Title": "LecteurRfid.cs",
+              "DocumentMoniker": "C:\\Users\\SLAB28\\source\\repos\\gestionappNSC1_securedoorqsdqsd\\Applicatio de gestion\\RFID\\LecteurRfid.cs",
+              "RelativeDocumentMoniker": "Applicatio de gestion\\RFID\\LecteurRfid.cs",
+              "ToolTip": "C:\\Users\\SLAB28\\source\\repos\\gestionappNSC1_securedoorqsdqsd\\Applicatio de gestion\\RFID\\LecteurRfid.cs",
+              "RelativeToolTip": "Applicatio de gestion\\RFID\\LecteurRfid.cs",
+              "ViewState": "AgIAAJQAAAAAAAAAAAAQwKgAAAAaAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-10-13T06:57:26.422Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 9,
+              "Title": "CHANGELOG.md",
+              "DocumentMoniker": "C:\\Users\\SLAB28\\source\\repos\\gestionappNSC1_securedoorqsdqsd\\Applicatio de gestion\\RFID\\CHANGELOG.md",
+              "RelativeDocumentMoniker": "Applicatio de gestion\\RFID\\CHANGELOG.md",
+              "ToolTip": "C:\\Users\\SLAB28\\source\\repos\\gestionappNSC1_securedoorqsdqsd\\Applicatio de gestion\\RFID\\CHANGELOG.md",
+              "RelativeToolTip": "Applicatio de gestion\\RFID\\CHANGELOG.md",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAKUAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.001818|",
+              "WhenOpened": "2025-10-13T07:10:17.544Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 4,
+              "Title": "Carte.cs",
+              "DocumentMoniker": "C:\\Users\\SLAB28\\source\\repos\\gestionappNSC1_securedoorqsdqsd\\Applicatio de gestion\\RFID\\Carte.cs",
+              "RelativeDocumentMoniker": "Applicatio de gestion\\RFID\\Carte.cs",
+              "ToolTip": "C:\\Users\\SLAB28\\source\\repos\\gestionappNSC1_securedoorqsdqsd\\Applicatio de gestion\\RFID\\Carte.cs",
+              "RelativeToolTip": "Applicatio de gestion\\RFID\\Carte.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAoAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-10-13T06:57:08.829Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 6,
+              "Title": "Applicatio de gestion",
+              "DocumentMoniker": "C:\\Users\\SLAB28\\Source\\Repos\\gestionappNSC1_securedoorqsdqsd\\Applicatio de gestion\\Applicatio de gestion.csproj",
+              "RelativeDocumentMoniker": "Applicatio de gestion\\Applicatio de gestion.csproj",
+              "ToolTip": "C:\\Users\\SLAB28\\Source\\Repos\\gestionappNSC1_securedoorqsdqsd\\Applicatio de gestion\\Applicatio de gestion.csproj",
+              "RelativeToolTip": "Applicatio de gestion\\Applicatio de gestion.csproj",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAB4AAAAyAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000758|",
+              "WhenOpened": "2025-10-13T06:43:09.826Z",
+              "EditorCaption": ""
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

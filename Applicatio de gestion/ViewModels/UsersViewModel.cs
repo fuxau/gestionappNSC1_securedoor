@@ -3,6 +3,7 @@ using System.Windows.Input;
 using Applicatio_de_gestion.Models;
 using Applicatio_de_gestion.Models.DTOs;
 using Applicatio_de_gestion.Services;
+using Applicatio_de_gestion.RFID;
 
 namespace Applicatio_de_gestion.ViewModels
 {
@@ -11,6 +12,7 @@ namespace Applicatio_de_gestion.ViewModels
         private ObservableCollection<User> _allUsers;
         private readonly PersonneService _personneService;
         private System.Timers.Timer? _refreshTimer;
+        private LecteurRfid? _lecteurRfid;
         
         public UsersViewModel(PersonneService personneService)
         {
@@ -18,6 +20,13 @@ namespace Applicatio_de_gestion.ViewModels
             Title = "Gestion des Utilisateurs";
             _allUsers = new ObservableCollection<User>();
             Users = new ObservableCollection<User>();
+            
+            // Initialiser le lecteur RFID
+            _lecteurRfid = new LecteurRfid
+            {
+                Port = 5,      // Port COM par défaut
+                Baud = 19200   // Vitesse par défaut
+            };
             
             AddUserCommand = new Command(async () => await AddUser());
             DeleteUserCommand = new Command<User>(async (user) => await DeleteUser(user));
@@ -253,44 +262,217 @@ namespace Applicatio_de_gestion.ViewModels
         private async Task ReadNFC()
         {
             IsReading = true;
-            StatusMessage = "📖 Approchez la carte NFC du lecteur...";
+            StatusMessage = "🔌 Connexion au lecteur RFID...";
             
-            // Simulation de lecture NFC
-            await Task.Delay(2000);
-            
-            // Génération d'un UID simulé
-            var random = new Random();
-            CardUid = $"04:{random.Next(10, 99):X2}:{random.Next(10, 99):X2}:{random.Next(10, 99):X2}:{random.Next(10, 99):X2}:{random.Next(10, 99):X2}";
-            StatusMessage = "✅ Carte NFC lue avec succès!";
-            IsReading = false;
+            try
+            {
+                if (_lecteurRfid == null)
+                {
+                    _lecteurRfid = new LecteurRfid { Port = 5, Baud = 19200 };
+                }
+
+                if (!_lecteurRfid.bConnectedDevice)
+                {
+                    int statusConnection = _lecteurRfid.connectionRs();
+                    
+                    if (statusConnection != 0)
+                    {
+                        StatusMessage = $"❌ Erreur de connexion au lecteur (code: {statusConnection})";
+                        IsReading = false;
+                        
+                        await MainThread.InvokeOnMainThreadAsync(async () =>
+                        {
+                            if (Application.Current?.MainPage != null)
+                            {
+                                await Application.Current.MainPage.DisplayAlert(
+                                    "Erreur de connexion",
+                                    $"Impossible de se connecter au lecteur RFID.\n\nCode d'erreur: {statusConnection}\n\nVérifiez:\n- Le lecteur est branché\n- Le port COM est correct (actuellement COM{_lecteurRfid.Port})\n- MasterRD.dll est présent",
+                                    "OK");
+                            }
+                        });
+                        
+                        return;
+                    }
+                    
+                    StatusMessage = "✅ Lecteur connecté";
+                    await Task.Delay(500); // Petite pause pour montrer le message
+                }
+
+                // Lecture de la carte
+                StatusMessage = "📖 Approchez la carte NFC du lecteur...";
+                
+                var result = await _lecteurRfid.GetCardID();
+                
+                if (result.Success)
+                {
+                    CardUid = result.CardId ?? string.Empty;
+                    StatusMessage = "✅ Carte NFC lue avec succès!";
+                    
+                    await MainThread.InvokeOnMainThreadAsync(async () =>
+                    {
+                        if (Application.Current?.MainPage != null)
+                        {
+                            await Application.Current.MainPage.DisplayAlert(
+                                "✅ Carte détectée",
+                                $"UID: {result.CardId}",
+                                "OK");
+                        }
+                    });
+                }
+                else
+                {
+                    StatusMessage = $"⚠️ {result.ErrorMessage}";
+                    CardUid = string.Empty;
+                    
+                    // N'afficher une alerte que si ce n'est pas juste "carte absente"
+                    if (result.StatusCode != 20)
+                    {
+                        await MainThread.InvokeOnMainThreadAsync(async () =>
+                        {
+                            if (Application.Current?.MainPage != null)
+                            {
+                                await Application.Current.MainPage.DisplayAlert(
+                                    "Erreur de lecture",
+                                    result.ErrorMessage,
+                                    "OK");
+                            }
+                        });
+                    }
+                }
+            }
+            catch (Exception ex)
+            {
+                StatusMessage = $"❌ Erreur: {ex.Message}";
+                CardUid = string.Empty;
+                
+                System.Diagnostics.Debug.WriteLine($"[ReadNFC] Exception: {ex.Message}");
+                
+                await MainThread.InvokeOnMainThreadAsync(async () =>
+                {
+                    if (Application.Current?.MainPage != null)
+                    {
+                        await Application.Current.MainPage.DisplayAlert(
+                            "Erreur",
+                            $"Une erreur s'est produite:\n{ex.Message}\n\nVérifiez que MasterRD.dll est présent dans le dossier de l'application.",
+                            "OK");
+                    }
+                });
+            }
+            finally
+            {
+                IsReading = false;
+            }
         }
 
         private async Task AssignCard(User user)
         {
             if (user == null) return;
             
-            StatusMessage = "📖 Approchez la carte NFC du lecteur...";
+            IsReading = true;
+            StatusMessage = "🔌 Connexion au lecteur RFID...";
             
-            // Simulation de lecture NFC
-            await Task.Delay(2000);
-            
-            // Génération d'un UID simulé et assignation
-            var random = new Random();
-            var newUid = $"04:{random.Next(10, 99):X2}:{random.Next(10, 99):X2}:{random.Next(10, 99):X2}:{random.Next(10, 99):X2}:{random.Next(10, 99):X2}";
-            user.UidCarte = newUid;
-            
-            // Rafraîchir la liste pour mettre à jour l'affichage
-            FilterUsers();
-            
-            await Application.Current.MainPage.DisplayAlert("Succès", $"Carte {newUid} assignée à {user.Prenom} {user.Nom}", "OK");
-            StatusMessage = "✅ Carte assignée avec succès!";
+            try
+            {
+                if (_lecteurRfid == null)
+                {
+                    _lecteurRfid = new LecteurRfid { Port = 5, Baud = 19200 };
+                }
+
+                if (!_lecteurRfid.bConnectedDevice)
+                {
+                    int statusConnection = _lecteurRfid.connectionRs();
+                    
+                    if (statusConnection != 0)
+                    {
+                        StatusMessage = $"❌ Erreur de connexion au lecteur";
+                        IsReading = false;
+                        
+                        await MainThread.InvokeOnMainThreadAsync(async () =>
+                        {
+                            if (Application.Current?.MainPage != null)
+                            {
+                                await Application.Current.MainPage.DisplayAlert(
+                                    "Erreur",
+                                    "Impossible de se connecter au lecteur RFID",
+                                    "OK");
+                            }
+                        });
+                        
+                        return;
+                    }
+                }
+
+                // Lecture de la carte
+                StatusMessage = "📖 Approchez la carte NFC du lecteur...";
+                
+                // Utiliser le vrai lecteur RFID
+                var result = await _lecteurRfid.GetCardID();
+                
+                if (result.Success)
+                {
+                    user.UidCarte = result.CardId;
+                    
+                    // Rafraîchir la liste pour mettre à jour l'affichage
+                    FilterUsers();
+                    
+                    StatusMessage = "✅ Carte assignée avec succès!";
+                    
+                    await MainThread.InvokeOnMainThreadAsync(async () =>
+                    {
+                        if (Application.Current?.MainPage != null)
+                        {
+                            await Application.Current.MainPage.DisplayAlert(
+                                "Succès",
+                                $"Carte {result.CardId} assignée à {user.Prenom} {user.Nom}",
+                                "OK");
+                        }
+                    });
+                }
+                else
+                {
+                    StatusMessage = $"⚠️ {result.ErrorMessage}";
+                    
+                    if (result.StatusCode != 20)
+                    {
+                        await MainThread.InvokeOnMainThreadAsync(async () =>
+                        {
+                            if (Application.Current?.MainPage != null)
+                            {
+                                await Application.Current.MainPage.DisplayAlert(
+                                    "Erreur",
+                                    result.ErrorMessage,
+                                    "OK");
+                            }
+                        });
+                    }
+                }
+            }
+            catch (Exception ex)
+            {
+                StatusMessage = $"❌ Erreur: {ex.Message}";
+                
+                System.Diagnostics.Debug.WriteLine($"[AssignCard] Exception: {ex.Message}");
+                
+                await MainThread.InvokeOnMainThreadAsync(async () =>
+                {
+                    if (Application.Current?.MainPage != null)
+                    {
+                        await Application.Current.MainPage.DisplayAlert(
+                            "Erreur",
+                            $"Une erreur s'est produite: {ex.Message}",
+                            "OK");
+                    }
+                });
+            }
+            finally
+            {
+                IsReading = false;
+            }
         }
 
         private async Task AddUser()
         {
-            if (string.IsNullOrWhiteSpace(NewUserNom) || 
-                string.IsNullOrWhiteSpace(NewUserPrenom) || 
-                string.IsNullOrWhiteSpace(NewUserAcces))
+            if (string.IsNullOrWhiteSpace(NewUserNom) || string.IsNullOrWhiteSpace(NewUserPrenom) || string.IsNullOrWhiteSpace(NewUserAcces))
             {
                 await ShowToast("Veuillez remplir tous les champs obligatoires", true);
                 return;
@@ -316,8 +498,6 @@ namespace Applicatio_de_gestion.ViewModels
                 {
                     await ShowToast($"✅ {NewUserPrenom} {NewUserNom} ajouté(e) avec succès", false);
                     CloseAddUserModal();
-                    
-                    // Recharger la liste depuis l'API
                     await LoadUsersFromApi();
                 }
                 else
@@ -339,10 +519,7 @@ namespace Applicatio_de_gestion.ViewModels
         {
             if (user == null) return;
 
-            bool result = await Application.Current.MainPage.DisplayAlert(
-                "Confirmation", 
-                $"Êtes-vous sûr de vouloir supprimer {user.Prenom} {user.Nom} ?", 
-                "Oui", "Non");
+            bool result = await Application.Current.MainPage.DisplayAlert("Confirmation", $"Êtes-vous sûr de vouloir supprimer {user.Prenom} {user.Nom} ?", "Oui", "Non");
 
             if (result)
             {
@@ -356,7 +533,6 @@ namespace Applicatio_de_gestion.ViewModels
             if (user == null) return;
             
             SelectedUser = user;
-            // Dans une vraie application, ceci ouvrirait une page d'édition
             await Application.Current.MainPage.DisplayAlert("Info", $"Édition de {user.Prenom} {user.Nom}", "OK");
         }
     }
