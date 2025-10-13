@@ -121,6 +121,43 @@ namespace Applicatio_de_gestion.Services
         }
 
         /// <summary>
+        /// Met à jour une personne existante
+        /// </summary>
+        public async Task<ApiResponse<bool>> UpdatePersonneAsync(int id, UpdatePersonneDto updateDto)
+        {
+            try
+            {
+                LogService.Log($"[PersonneService] Mise à jour de la personne ID {id}: {updateDto.Prenom} {updateDto.Nom}");
+                
+                var success = await _apiService.PutAsync($"personnes/{id}", updateDto);
+                
+                if (success)
+                {
+                    LogService.Log($"[PersonneService] ✅ Personne mise à jour avec succès");
+                    return ApiResponse<bool>.SuccessResponse(true);
+                }
+
+                LogService.Log($"[PersonneService] ❌ Échec de la mise à jour");
+                return ApiResponse<bool>.ErrorResponse("Échec de la mise à jour de la personne");
+            }
+            catch (UnauthorizedAccessException ex)
+            {
+                LogService.Log($"[PersonneService] ❌ Erreur auth: {ex.Message}");
+                return ApiResponse<bool>.ErrorResponse($"Erreur d'authentification: {ex.Message}", 401);
+            }
+            catch (HttpRequestException ex)
+            {
+                LogService.Log($"[PersonneService] ❌ Erreur réseau: {ex.Message}");
+                return ApiResponse<bool>.ErrorResponse($"Erreur réseau: {ex.Message}", 500);
+            }
+            catch (Exception ex)
+            {
+                LogService.Log($"[PersonneService] ❌ Erreur: {ex.GetType().Name} - {ex.Message}");
+                return ApiResponse<bool>.ErrorResponse($"Erreur: {ex.Message}", 500);
+            }
+        }
+
+        /// <summary>
         /// Supprime une personne
         /// </summary>
         public async Task<ApiResponse<bool>> DeletePersonneAsync(int id)

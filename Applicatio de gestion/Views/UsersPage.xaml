@@ -201,6 +201,25 @@
                                                        VerticalOptions="Center" />
                                             </Border>
 
+                                            <Border BackgroundColor="#FF9F0A20"
+                                                    Stroke="#FF9F0A"
+                                                    StrokeThickness="1"
+                                                    Padding="10"
+                                                    WidthRequest="42"
+                                                    HeightRequest="42">
+                                                <Border.StrokeShape>
+                                                    <RoundRectangle CornerRadius="12" />
+                                                </Border.StrokeShape>
+                                                <Border.GestureRecognizers>
+                                                    <TapGestureRecognizer Command="{Binding Source={RelativeSource AncestorType={x:Type ContentPage}}, Path=BindingContext.EditUserCommand}"
+                                                                         CommandParameter="{Binding .}" />
+                                                </Border.GestureRecognizers>
+                                                <Label Text="✏️" 
+                                                       FontSize="18"
+                                                       HorizontalOptions="Center"
+                                                       VerticalOptions="Center" />
+                                            </Border>
+
                                             <Border BackgroundColor="#FF453A20"
                                                     Stroke="#FF453A"
                                                     StrokeThickness="1"
@@ -253,6 +272,194 @@
                    HorizontalOptions="Center"
                    VerticalOptions="Center" />
         </Border>
+
+        <!-- Modal d'édition d'utilisateur dark -->
+        <Grid IsVisible="{Binding IsEditUserModalVisible}"
+              BackgroundColor="#CC000000">
+            <Grid.GestureRecognizers>
+                <TapGestureRecognizer Command="{Binding CloseEditUserModalCommand}" />
+            </Grid.GestureRecognizers>
+            
+            <Border BackgroundColor="#1A1F2E"
+                    Stroke="#2A3142"
+                    StrokeThickness="1"
+                    Padding="0"
+                    Margin="25,80,25,80"
+                    VerticalOptions="Start">
+                <Border.StrokeShape>
+                    <RoundRectangle CornerRadius="24" />
+                </Border.StrokeShape>
+                <Border.GestureRecognizers>
+                    <TapGestureRecognizer />
+                </Border.GestureRecognizers>
+                
+                <Grid RowSpacing="0">
+                    <Grid.RowDefinitions>
+                        <RowDefinition Height="Auto" />
+                        <RowDefinition Height="*" />
+                    </Grid.RowDefinitions>
+
+                    <!-- En-tête du modal dark -->
+                    <Border Grid.Row="0"
+                            BackgroundColor="#252B3A"
+                            StrokeThickness="0">
+                        <Border.StrokeShape>
+                            <RoundRectangle CornerRadius="24,24,0,0" />
+                        </Border.StrokeShape>
+                        <Grid Padding="22,18">
+                            <Label Text="Modifier l'Utilisateur" 
+                                   FontSize="20" 
+                                   FontAttributes="Bold" 
+                                   TextColor="#FFFFFF"
+                                   VerticalOptions="Center" />
+                            
+                            <Border BackgroundColor="#3A4152"
+                                    StrokeThickness="0"
+                                    WidthRequest="34"
+                                    HeightRequest="34"
+                                    HorizontalOptions="End"
+                                    VerticalOptions="Center">
+                                <Border.StrokeShape>
+                                    <RoundRectangle CornerRadius="10" />
+                                </Border.StrokeShape>
+                                <Border.GestureRecognizers>
+                                    <TapGestureRecognizer Command="{Binding CloseEditUserModalCommand}" />
+                                </Border.GestureRecognizers>
+                                <Label Text="✕" 
+                                       FontSize="18"
+                                       FontAttributes="Bold"
+                                       TextColor="#8B92A8"
+                                       HorizontalOptions="Center"
+                                       VerticalOptions="Center" />
+                            </Border>
+                        </Grid>
+                    </Border>
+
+                    <!-- Formulaire dark -->
+                    <StackLayout Grid.Row="1" Padding="22,18" Spacing="14">
+                        <!-- Champ Nom -->
+                        <Border BackgroundColor="#252B3A" 
+                                Stroke="#3A4152"
+                                StrokeThickness="1"
+                                Padding="14,8">
+                            <Border.StrokeShape>
+                                <RoundRectangle CornerRadius="12" />
+                            </Border.StrokeShape>
+                            <Entry Placeholder="Nom" 
+                                   Text="{Binding EditUserNom}"
+                                   FontSize="15"
+                                   TextColor="#FFFFFF"
+                                   PlaceholderColor="#6B7280"
+                                   BackgroundColor="Transparent" />
+                        </Border>
+                        
+                        <!-- Champ Prénom -->
+                        <Border BackgroundColor="#252B3A" 
+                                Stroke="#3A4152"
+                                StrokeThickness="1"
+                                Padding="14,8">
+                            <Border.StrokeShape>
+                                <RoundRectangle CornerRadius="12" />
+                            </Border.StrokeShape>
+                            <Entry Placeholder="Prénom" 
+                                   Text="{Binding EditUserPrenom}"
+                                   FontSize="15"
+                                   TextColor="#FFFFFF"
+                                   PlaceholderColor="#6B7280"
+                                   BackgroundColor="Transparent" />
+                        </Border>
+                        
+                        <!-- Champ Niveau d'accès -->
+                        <Border BackgroundColor="#252B3A" 
+                                Stroke="#3A4152"
+                                StrokeThickness="1"
+                                Padding="14,8">
+                            <Border.StrokeShape>
+                                <RoundRectangle CornerRadius="12" />
+                            </Border.StrokeShape>
+                            <Entry Placeholder="Niveau d'accès (ex: Niveau 1)" 
+                                   Text="{Binding EditUserAcces}"
+                                   FontSize="15"
+                                   TextColor="#FFFFFF"
+                                   PlaceholderColor="#6B7280"
+                                   BackgroundColor="Transparent" />
+                        </Border>
+                        
+                        <!-- Champ Email -->
+                        <Border BackgroundColor="#252B3A" 
+                                Stroke="#3A4152"
+                                StrokeThickness="1"
+                                Padding="14,8">
+                            <Border.StrokeShape>
+                                <RoundRectangle CornerRadius="12" />
+                            </Border.StrokeShape>
+                            <Entry Placeholder="Email (optionnel)" 
+                                   Text="{Binding EditUserEmail}"
+                                   FontSize="15"
+                                   TextColor="#FFFFFF"
+                                   PlaceholderColor="#6B7280"
+                                   BackgroundColor="Transparent" />
+                        </Border>
+                        
+                        <!-- Champ Téléphone -->
+                        <Border BackgroundColor="#252B3A" 
+                                Stroke="#3A4152"
+                                StrokeThickness="1"
+                                Padding="14,8">
+                            <Border.StrokeShape>
+                                <RoundRectangle CornerRadius="12" />
+                            </Border.StrokeShape>
+                            <Entry Placeholder="Téléphone (optionnel)" 
+                                   Text="{Binding EditUserTelephone}"
+                                   FontSize="15"
+                                   TextColor="#FFFFFF"
+                                   PlaceholderColor="#6B7280"
+                                   BackgroundColor="Transparent" />
+                        </Border>
+                        
+                        <!-- Info carte NFC actuelle -->
+                        <Border BackgroundColor="#00D9FF15" 
+                                Stroke="#00D9FF40"
+                                StrokeThickness="1"
+                                Padding="14,10">
+                            <Border.StrokeShape>
+                                <RoundRectangle CornerRadius="12" />
+                            </Border.StrokeShape>
+                            <HorizontalStackLayout Spacing="8">
+                                <Label Text="💳 Carte actuelle:" 
+                                       FontSize="13" 
+                                       TextColor="#00D9FF"
+                                       VerticalOptions="Center" />
+                                <Label Text="{Binding EditUserCardUid, TargetNullValue='Non assignée'}" 
+                                       FontSize="13" 
+                                       FontAttributes="Bold"
+                                       TextColor="#00D9FF"
+                                       VerticalOptions="Center" />
+                            </HorizontalStackLayout>
+                        </Border>
+                        
+                        <!-- Bouton Modifier -->
+                        <Border BackgroundColor="#FF9F0A"
+                                StrokeThickness="0"
+                                HeightRequest="54"
+                                Margin="0,12,0,0">
+                            <Border.StrokeShape>
+                                <RoundRectangle CornerRadius="14" />
+                            </Border.StrokeShape>
+                            <Border.GestureRecognizers>
+                                <TapGestureRecognizer Command="{Binding SaveEditUserCommand}" />
+                            </Border.GestureRecognizers>
+                            <Label Text="Enregistrer les modifications" 
+                                   FontSize="17"
+                                   FontAttributes="Bold"
+                                   TextColor="#0F1419"
+                                   HorizontalOptions="Center"
+                                   VerticalOptions="Center" />
+                        </Border>
+                    </StackLayout>
+                </Grid>
+            </Border>
+        </Grid>
 
         <!-- Modal d'ajout d'utilisateur dark -->
         <Grid IsVisible="{Binding IsAddUserModalVisible}"

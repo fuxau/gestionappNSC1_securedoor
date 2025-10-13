@@ -36,6 +36,8 @@ namespace Applicatio_de_gestion.ViewModels
             ReadNFCCommand = new Command(async () => await ReadNFC());
             AssignCardCommand = new Command<User>(async (user) => await AssignCard(user));
             RefreshCommand = new Command(async () => await LoadUsersFromApi());
+            CloseEditUserModalCommand = new Command(() => CloseEditUserModal());
+            SaveEditUserCommand = new Command(async () => await SaveEditUser());
             
             // Chargement initial depuis l'API
             _ = LoadUsersFromApi();
@@ -143,6 +145,62 @@ namespace Applicatio_de_gestion.ViewModels
             set => SetProperty(ref _newUserTelephone, value);
         }
 
+        private bool _isEditUserModalVisible = false;
+        public bool IsEditUserModalVisible
+        {
+            get => _isEditUserModalVisible;
+            set => SetProperty(ref _isEditUserModalVisible, value);
+        }
+
+        private string _editUserNom = string.Empty;
+        public string EditUserNom
+        {
+            get => _editUserNom;
+            set => SetProperty(ref _editUserNom, value);
+        }
+
+        private string _editUserPrenom = string.Empty;
+        public string EditUserPrenom
+        {
+            get => _editUserPrenom;
+            set => SetProperty(ref _editUserPrenom, value);
+        }
+
+        private string _editUserAcces = string.Empty;
+        public string EditUserAcces
+        {
+            get => _editUserAcces;
+            set => SetProperty(ref _editUserAcces, value);
+        }
+
+        private string _editUserEmail = string.Empty;
+        public string EditUserEmail
+        {
+            get => _editUserEmail;
+            set => SetProperty(ref _editUserEmail, value);
+        }
+
+        private string _editUserTelephone = string.Empty;
+        public string EditUserTelephone
+        {
+            get => _editUserTelephone;
+            set => SetProperty(ref _editUserTelephone, value);
+        }
+
+        private string _editUserCardUid = string.Empty;
+        public string EditUserCardUid
+        {
+            get => _editUserCardUid;
+            set => SetProperty(ref _editUserCardUid, value);
+        }
+
+        private int _editUserId = 0;
+        public int EditUserId
+        {
+            get => _editUserId;
+            set => SetProperty(ref _editUserId, value);
+        }
+
         public ICommand AddUserCommand { get; }
         public ICommand DeleteUserCommand { get; }
         public ICommand EditUserCommand { get; }
@@ -151,6 +209,8 @@ namespace Applicatio_de_gestion.ViewModels
         public ICommand ReadNFCCommand { get; }
         public ICommand AssignCardCommand { get; }
         public ICommand RefreshCommand { get; }
+        public ICommand CloseEditUserModalCommand { get; }
+        public ICommand SaveEditUserCommand { get; }
 
         /// <summary>
         /// Configure le rafraîchissement automatique toutes les 30 secondes
@@ -533,7 +593,72 @@ namespace Applicatio_de_gestion.ViewModels
             if (user == null) return;
             
             SelectedUser = user;
-            await Application.Current.MainPage.DisplayAlert("Info", $"Édition de {user.Prenom} {user.Nom}", "OK");
+            EditUserId = user.Id;
+            EditUserNom = user.Nom;
+            EditUserPrenom = user.Prenom;
+            EditUserAcces = user.AccesNecessaire;
+            EditUserCardUid = user.UidCarte ?? string.Empty;
+            EditUserEmail = string.Empty; // L'API ne retourne pas l'email dans le User
+            EditUserTelephone = string.Empty; // L'API ne retourne pas le téléphone dans le User
+            
+            IsEditUserModalVisible = true;
+        }
+
+        private void CloseEditUserModal()
+        {
+            IsEditUserModalVisible = false;
+            EditUserId = 0;
+            EditUserNom = string.Empty;
+            EditUserPrenom = string.Empty;
+            EditUserAcces = string.Empty;
+            EditUserEmail = string.Empty;
+            EditUserTelephone = string.Empty;
+            EditUserCardUid = string.Empty;
+        }
+
+        private async Task SaveEditUser()
+        {
+            if (string.IsNullOrWhiteSpace(EditUserNom) || string.IsNullOrWhiteSpace(EditUserPrenom) || string.IsNullOrWhiteSpace(EditUserAcces))
+            {
+                await ShowToast("Veuillez remplir tous les champs obligatoires", true);
+                return;
+            }
+
+            try
+            {
+                IsBusy = true;
+
+                var updateDto = new UpdatePersonneDto
+                {
+                    Nom = EditUserNom,
+                    Prenom = EditUserPrenom,
+                    TypePersonne = EditUserAcces,
+                    UidCarte = string.IsNullOrWhiteSpace(EditUserCardUid) ? null : EditUserCardUid,
+                    Email = string.IsNullOrWhiteSpace(EditUserEmail) ? null : EditUserEmail,
+                    Telephone = string.IsNullOrWhiteSpace(EditUserTelephone) ? null : EditUserTelephone
+                };
+
+                var response = await _personneService.UpdatePersonneAsync(EditUserId, updateDto);
+
+                if (response.Success)
+                {
+                    await ShowToast($"✅ {EditUserPrenom} {EditUserNom} modifié(e) avec succès", false);
+                    CloseEditUserModal();
+                    await LoadUsersFromApi();
+                }
+                else
+                {
+                    await ShowToast($"❌ Erreur: {response.ErrorMessage}", true);
+                }
+            }
+            catch (Exception ex)
+            {
+                await ShowToast($"❌ Erreur: {ex.Message}", true);
+            }
+            finally
+            {
+                IsBusy = false;
+            }
         }
     }
 }

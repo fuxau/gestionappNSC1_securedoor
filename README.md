@@ -56,10 +56,13 @@ Cette application fournit une interface utilisateur complète en architecture MV
 - Indicateurs visuels d'état
 
 ### 👥 Gestion des Utilisateurs
-- Création de nouveaux utilisateurs
-- Gestion des niveaux d'accès
-- Association avec les cartes NFC
-- Édition et suppression d'utilisateurs
+- ✅ Création de nouveaux utilisateurs via l'API
+- ✅ Modification des utilisateurs existants (nom, prénom, niveau d'accès, email, téléphone)
+- ✅ Gestion des niveaux d'accès
+- ✅ Association avec les cartes NFC
+- ✅ Suppression d'utilisateurs
+- ✅ Recherche et filtrage en temps réel
+- 📄 Voir [MODIFICATION_UTILISATEURS.md](MODIFICATION_UTILISATEURS.md) pour les détails de la fonctionnalité d'édition
 
 ## 🔧 Prérequis
 
@@ -98,8 +101,10 @@ Cette application fournit une interface utilisateur complète en architecture MV
 - ✅ Synchronisation des données en temps réel
 - ✅ Gestion des erreurs réseau avec notifications
 - ✅ Rafraîchissement automatique toutes les 30 secondes
-- ✅ Récupération de la liste des personnes
-- ✅ Création de nouvelles personnes
+- ✅ Récupération de la liste des personnes (GET)
+- ✅ Création de nouvelles personnes (POST)
+- ✅ Mise à jour des personnes existantes (PUT)
+- ✅ Suppression de personnes (DELETE)
 - 📄 Voir [API_INTEGRATION.md](Applicatio%20de%20gestion/API_INTEGRATION.md) pour plus de détails
 
 ### 📡 NFC (INFCService) - **À IMPLÉMENTER**
@@ -170,6 +175,23 @@ Pour toute question ou demande d'amélioration, veuillez créer une issue dans l
 
 ---
 
-**Version** : 1.0.0  
-**Dernière mise à jour** : Septembre 2025  
+**Version** : 1.1.0  
+**Dernière mise à jour** : 13 octobre 2025  
 **Développé avec** : .NET MAUI 9.0
+
+## 📝 Changelog
+
+### Version 1.1.0 (13 octobre 2025)
+- ✅ Ajout de la fonctionnalité de modification des utilisateurs
+- ✅ Nouveau modal d'édition avec tous les champs modifiables
+- ✅ Intégration complète avec l'API (PUT /personnes/{id})
+- ✅ Bouton d'édition dans la liste des utilisateurs
+- ✅ Validation des champs et gestion des erreurs
+- ✅ Rafraîchissement automatique après modification
+
+### Version 1.0.0 (Septembre 2025)
+- Interface utilisateur complète en MVVM
+- Intégration API avec authentification JWT
+- Gestion des utilisateurs (création, suppression)
+- Gestion des cartes NFC
+- Surveillance des portes
