@@ -60,7 +60,7 @@ namespace Applicatio_de_gestion.Services
         {
             try
             {
-                var personne = await _apiService.GetAsync<PersonneDto>($"/personnes/{id}");
+                var personne = await _apiService.GetAsync<PersonneDto>($"personnes/{id}");
                 
                 if (personne != null)
                 {
@@ -164,7 +164,7 @@ namespace Applicatio_de_gestion.Services
         {
             try
             {
-                var success = await _apiService.DeleteAsync($"/personnes/{id}");
+                var success = await _apiService.DeleteAsync($"personnes/{id}");
                 
                 if (success)
                 {

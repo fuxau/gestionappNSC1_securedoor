@@ -271,16 +271,28 @@ namespace Applicatio_de_gestion.Services
         {
             try
             {
+                LogService.Log($"[API] PUT Request to: {endpoint}");
+                
                 if (!await EnsureAuthenticatedAsync())
                 {
                     throw new UnauthorizedAccessException("Impossible de s'authentifier à l'API");
                 }
 
                 var response = await _httpClient.PutAsJsonAsync(endpoint, data);
+                
+                LogService.Log($"[API] PUT Response Status: {response.StatusCode}");
+                
+                if (!response.IsSuccessStatusCode)
+                {
+                    var errorContent = await response.Content.ReadAsStringAsync();
+                    LogService.Log($"[API] PUT Error Content: {errorContent}");
+                }
+                
                 return response.IsSuccessStatusCode;
             }
             catch (Exception ex)
             {
+                LogService.Log($"[API] ❌ Erreur PUT {endpoint}: {ex.Message}");
                 System.Diagnostics.Debug.WriteLine($"Erreur PUT {endpoint}: {ex.Message}");
                 throw;
             }

@@ -36,7 +36,7 @@
                     <Label x:Name="LogsLabel"
                            FontFamily="Courier New"
                            FontSize="12"
-                           TextColor="Black"/>
+                           TextColor="White"/>
                 </ScrollView>
                 
             </Frame>

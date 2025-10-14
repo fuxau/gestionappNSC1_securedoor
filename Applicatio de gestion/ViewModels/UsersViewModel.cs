@@ -35,7 +35,7 @@ namespace Applicatio_de_gestion.ViewModels
             CloseAddUserModalCommand = new Command(() => CloseAddUserModal());
             ReadNFCCommand = new Command(async () => await ReadNFC());
             AssignCardCommand = new Command<User>(async (user) => await AssignCard(user));
-            RefreshCommand = new Command(async () => await LoadUsersFromApi());
+            RefreshCommand = new Command(async () => await LoadUsersFromApi(true));
             CloseEditUserModalCommand = new Command(() => CloseEditUserModal());
             SaveEditUserCommand = new Command(async () => await SaveEditUser());
             ReadNFCForEditCommand = new Command(async () => await ReadNFCForEdit());
@@ -242,7 +242,8 @@ namespace Applicatio_de_gestion.ViewModels
         /// <summary>
         /// Charge les utilisateurs depuis l'API
         /// </summary>
-        private async Task LoadUsersFromApi()
+        /// <param name="showSuccessToast">Affiche un toast de succès si true</param>
+        private async Task LoadUsersFromApi(bool showSuccessToast = false)
         {
             if (IsBusy) return;
 
@@ -269,8 +270,11 @@ namespace Applicatio_de_gestion.ViewModels
                     IsConnectedToApi = true;
                     ConnectionStatus = $"✅ Connecté - {_allUsers.Count} utilisateurs";
                     
-                    // Notification de succès (toast)
-                    await ShowToast("Données synchronisées avec succès", false);
+                    // Notification de succès (toast) seulement si demandé
+                    if (showSuccessToast)
+                    {
+                        await ShowToast("Données synchronisées avec succès", false);
+                    }
                 }
                 else
                 {
@@ -574,7 +578,7 @@ namespace Applicatio_de_gestion.ViewModels
                 {
                     await ShowToast($"✅ {NewUserPrenom} {NewUserNom} ajouté(e) avec succès", false);
                     CloseAddUserModal();
-                    await LoadUsersFromApi();
+                    await LoadUsersFromApi(false);
                 }
                 else
                 {
@@ -662,7 +666,7 @@ namespace Applicatio_de_gestion.ViewModels
                 {
                     await ShowToast($"✅ {EditUserPrenom} {EditUserNom} modifié(e) avec succès", false);
                     CloseEditUserModal();
-                    await LoadUsersFromApi();
+                    await LoadUsersFromApi(false);
                 }
                 else
                 {
