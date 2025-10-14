@@ -1,36 +1,17 @@
 # Corrections du 14 octobre 2025
 
-## ⚠️ PROBLÈME CRITIQUE DÉCOUVERT
+## ✅ PROBLÈME API RÉSOLU
 
-### ❌ L'API ne supporte pas la mise à jour des utilisateurs
+### Mise à jour des utilisateurs maintenant fonctionnelle
 
-**Diagnostic:** L'API NSC1 retourne une erreur **405 Method Not Allowed** pour les requêtes PUT.
+**Status:** ✅ **L'API a été corrigée par le développeur backend**
 
-**Logs de débogage:**
-```
-[API] PUT Response Status: MethodNotAllowed
-[API] PUT Error Content: {
-    "statusCode": 405,
-    "error": {
-        "type": "NOT_ALLOWED",
-        "description": "Method not allowed. Must be one of: OPTIONS, GET, DELETE"
-    }
-}
-```
+L'endpoint `PUT /personnes/{id}` fonctionne désormais correctement après correction côté serveur.
 
-**Endpoints disponibles sur l'API:**
-- ✅ `GET /personnes` - Liste
-- ✅ `GET /personnes/{id}` - Récupère
-- ✅ `POST /personnes` - Crée
-- ✅ `DELETE /personnes/{id}` - Supprime
-- ❌ `PUT /personnes/{id}` - **NON SUPPORTÉ**
-- ❌ `PATCH /personnes/{id}` - **NON SUPPORTÉ**
-
-### Solutions possibles
-
-1. **[RECOMMANDÉ] Contacter le développeur de l'API** pour ajouter un endpoint PUT ou PATCH
-2. **Workaround temporaire:** Implémenter DELETE + POST (⚠️ perte d'ID, effets de bord possibles)
-3. **Désactiver la fonctionnalité** de modification en attendant une mise à jour de l'API
+**Confirmation:**
+- Requête PUT acceptée
+- Réponse HTTP 200/204 reçue
+- Données mises à jour avec succès dans la base
 
 ---
 
