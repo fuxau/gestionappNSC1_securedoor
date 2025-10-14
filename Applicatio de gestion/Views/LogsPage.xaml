@@ -2,46 +2,161 @@
 <ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
              xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
              x:Class="Applicatio_de_gestion.Views.LogsPage"
-             Title="Logs de débogage">
+             Title="Logs de débogage"
+             BackgroundColor="#0F1419">
     
-    <ScrollView>
-        <VerticalStackLayout Padding="20" Spacing="10">
-            
-            <Label Text="📋 Logs de l'application"
-                   FontSize="24"
-                   FontAttributes="Bold"
-                   Margin="0,0,0,20"/>
-            
-            <Label Text="Fichier de logs :"
-                   FontAttributes="Bold"/>
-            
-            <Label x:Name="LogFilePathLabel"
-                   TextColor="Gray"
-                   FontSize="12"/>
-            
-            <Button Text="🔄 Rafraîchir les logs"
-                    Clicked="OnRefreshClicked"
-                    Margin="0,10,0,10"/>
-            
-            <Button Text="📋 Copier les logs"
-                    Clicked="OnCopyClicked"
-                    Margin="0,0,0,20"/>
-            
-            <Frame BorderColor="LightGray"
-                   CornerRadius="5"
-                   Padding="10"
-                   HasShadow="False">
+    <Grid Padding="20" RowSpacing="15">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="*" />
+        </Grid.RowDefinitions>
+
+        <!-- En-tête moderne dark -->
+        <Border Grid.Row="0" 
+                BackgroundColor="#1A1F2E"
+                StrokeThickness="0"
+                HeightRequest="130"
+                Margin="-20,-20,-20,0">
+            <Border.StrokeShape>
+                <RoundRectangle CornerRadius="0,0,35,35" />
+            </Border.StrokeShape>
+            <Grid Padding="25,35,25,20">
+                <Grid.RowDefinitions>
+                    <RowDefinition Height="Auto" />
+                    <RowDefinition Height="Auto" />
+                    <RowDefinition Height="Auto" />
+                </Grid.RowDefinitions>
                 
-                <ScrollView MaximumHeightRequest="500">
+                <Label Grid.Row="0"
+                       Text="Logs de Débogage" 
+                       FontSize="28" 
+                       FontAttributes="Bold" 
+                       TextColor="#FFFFFF" 
+                       HorizontalOptions="Start" 
+                       Margin="0,0,0,6"/>
+                
+                <Label Grid.Row="1"
+                       x:Name="LogFilePathLabel"
+                       FontSize="12" 
+                       TextColor="#8B92A8" 
+                       HorizontalOptions="Start"
+                       Margin="0,0,0,12" />
+                
+                <Border Grid.Row="2"
+                        BackgroundColor="#FF9F0A15"
+                        Padding="10,5"
+                        HorizontalOptions="Start"
+                        StrokeThickness="0">
+                    <Border.StrokeShape>
+                        <RoundRectangle CornerRadius="8" />
+                    </Border.StrokeShape>
+                    <Label Text="📋 SYSTÈME" 
+                           FontSize="11" 
+                           FontAttributes="Bold"
+                           TextColor="#FF9F0A" />
+                </Border>
+            </Grid>
+        </Border>
+
+        <!-- Boutons d'action -->
+        <Grid Grid.Row="1" ColumnSpacing="12" Margin="0,10,0,0">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="*" />
+                <ColumnDefinition Width="*" />
+            </Grid.ColumnDefinitions>
+            
+            <!-- Bouton Rafraîchir -->
+            <Border Grid.Column="0"
+                    BackgroundColor="#00D9FF"
+                    StrokeThickness="0"
+                    HeightRequest="52">
+                <Border.StrokeShape>
+                    <RoundRectangle CornerRadius="14" />
+                </Border.StrokeShape>
+                <Border.GestureRecognizers>
+                    <TapGestureRecognizer Tapped="OnRefreshClicked" />
+                </Border.GestureRecognizers>
+                <HorizontalStackLayout HorizontalOptions="Center" 
+                                      VerticalOptions="Center"
+                                      Spacing="8">
+                    <Label Text="🔄" 
+                           FontSize="20"
+                           VerticalOptions="Center" />
+                    <Label Text="Rafraîchir" 
+                           FontSize="16"
+                           FontAttributes="Bold"
+                           TextColor="#0F1419"
+                           VerticalOptions="Center" />
+                </HorizontalStackLayout>
+            </Border>
+            
+            <!-- Bouton Copier -->
+            <Border Grid.Column="1"
+                    BackgroundColor="#FF9F0A"
+                    StrokeThickness="0"
+                    HeightRequest="52">
+                <Border.StrokeShape>
+                    <RoundRectangle CornerRadius="14" />
+                </Border.StrokeShape>
+                <Border.GestureRecognizers>
+                    <TapGestureRecognizer Tapped="OnCopyClicked" />
+                </Border.GestureRecognizers>
+                <HorizontalStackLayout HorizontalOptions="Center" 
+                                      VerticalOptions="Center"
+                                      Spacing="8">
+                    <Label Text="📋" 
+                           FontSize="20"
+                           VerticalOptions="Center" />
+                    <Label Text="Copier" 
+                           FontSize="16"
+                           FontAttributes="Bold"
+                           TextColor="#0F1419"
+                           VerticalOptions="Center" />
+                </HorizontalStackLayout>
+            </Border>
+        </Grid>
+
+        <!-- Conteneur des logs avec style moderne -->
+        <Border Grid.Row="2"
+                BackgroundColor="#1A1F2E"
+                Stroke="#2A3142"
+                StrokeThickness="1"
+                Padding="0"
+                Margin="0,10,0,0">
+            <Border.StrokeShape>
+                <RoundRectangle CornerRadius="18" />
+            </Border.StrokeShape>
+            <Grid>
+                <Grid.RowDefinitions>
+                    <RowDefinition Height="Auto" />
+                    <RowDefinition Height="*" />
+                </Grid.RowDefinitions>
+                
+                <!-- En-tête de la zone de logs -->
+                <Border Grid.Row="0"
+                        BackgroundColor="#252B3A"
+                        StrokeThickness="0"
+                        Padding="18,14">
+                    <Border.StrokeShape>
+                        <RoundRectangle CornerRadius="18,18,0,0" />
+                    </Border.StrokeShape>
+                    <Label Text="📝 Contenu des logs" 
+                           FontSize="15" 
+                           FontAttributes="Bold"
+                           TextColor="#FFFFFF" />
+                </Border>
+                
+                <!-- Zone de logs scrollable -->
+                <ScrollView Grid.Row="1" Padding="18,14">
                     <Label x:Name="LogsLabel"
                            FontFamily="Courier New"
-                           FontSize="12"
-                           TextColor="White"/>
+                           FontSize="13"
+                           TextColor="#E0E0E0"
+                           LineBreakMode="WordWrap"/>
                 </ScrollView>
-                
-            </Frame>
-            
-        </VerticalStackLayout>
-    </ScrollView>
+            </Grid>
+        </Border>
+    </Grid>
     
 </ContentPage>

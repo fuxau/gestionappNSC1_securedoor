@@ -4,6 +4,7 @@ using Applicatio_de_gestion.Models;
 using Applicatio_de_gestion.Models.DTOs;
 using Applicatio_de_gestion.Services;
 using Applicatio_de_gestion.RFID;
+using Applicatio_de_gestion.Interfaces;
 
 namespace Applicatio_de_gestion.ViewModels
 {
@@ -11,22 +12,16 @@ namespace Applicatio_de_gestion.ViewModels
     {
         private ObservableCollection<User> _allUsers;
         private readonly PersonneService _personneService;
+        private readonly IRfidService _rfidService;
         private System.Timers.Timer? _refreshTimer;
-        private LecteurRfid? _lecteurRfid;
         
-        public UsersViewModel(PersonneService personneService)
+        public UsersViewModel(PersonneService personneService, IRfidService rfidService)
         {
             _personneService = personneService;
+            _rfidService = rfidService;
             Title = "Gestion des Utilisateurs";
             _allUsers = new ObservableCollection<User>();
             Users = new ObservableCollection<User>();
-            
-            // Initialiser le lecteur RFID
-            _lecteurRfid = new LecteurRfid
-            {
-                Port = 5,      // Port COM par défaut
-                Baud = 19200   // Vitesse par défaut
-            };
             
             AddUserCommand = new Command(async () => await AddUser());
             DeleteUserCommand = new Command<User>(async (user) => await DeleteUser(user));
@@ -346,18 +341,14 @@ namespace Applicatio_de_gestion.ViewModels
             
             try
             {
-                if (_lecteurRfid == null)
+                // Connecter au lecteur si pas déjà connecté
+                if (!_rfidService.IsConnected)
                 {
-                    _lecteurRfid = new LecteurRfid { Port = 5, Baud = 19200 };
-                }
-
-                if (!_lecteurRfid.bConnectedDevice)
-                {
-                    int statusConnection = _lecteurRfid.connectionRs();
+                    bool connected = _rfidService.Connect(6, 19200);
                     
-                    if (statusConnection != 0)
+                    if (!connected)
                     {
-                        StatusMessage = $"❌ Erreur de connexion au lecteur (code: {statusConnection})";
+                        StatusMessage = "❌ Erreur de connexion au lecteur";
                         IsReading = false;
                         
                         await MainThread.InvokeOnMainThreadAsync(async () =>
@@ -366,7 +357,7 @@ namespace Applicatio_de_gestion.ViewModels
                             {
                                 await Application.Current.MainPage.DisplayAlert(
                                     "Erreur de connexion",
-                                    $"Impossible de se connecter au lecteur RFID.\n\nCode d'erreur: {statusConnection}\n\nVérifiez:\n- Le lecteur est branché\n- Le port COM est correct (actuellement COM{_lecteurRfid.Port})\n- MasterRD.dll est présent",
+                                    "Impossible de se connecter au lecteur RFID.\n\nVérifiez:\n- Le lecteur est branché\n- Le port COM est correct (COM6)\n- MasterRD.dll est présent",
                                     "OK");
                             }
                         });
@@ -375,13 +366,13 @@ namespace Applicatio_de_gestion.ViewModels
                     }
                     
                     StatusMessage = "✅ Lecteur connecté";
-                    await Task.Delay(500); // Petite pause pour montrer le message
+                    await Task.Delay(500);
                 }
 
                 // Lecture de la carte
                 StatusMessage = "📖 Approchez la carte NFC du lecteur...";
                 
-                var result = await _lecteurRfid.GetCardID();
+                var result = await _rfidService.ReadCardAsync();
                 
                 if (result.Success)
                 {
@@ -404,7 +395,6 @@ namespace Applicatio_de_gestion.ViewModels
                     StatusMessage = $"⚠️ {result.ErrorMessage}";
                     CardUid = string.Empty;
                     
-                    // N'afficher une alerte que si ce n'est pas juste "carte absente"
                     if (result.StatusCode != 20)
                     {
                         await MainThread.InvokeOnMainThreadAsync(async () =>
@@ -433,7 +423,7 @@ namespace Applicatio_de_gestion.ViewModels
                     {
                         await Application.Current.MainPage.DisplayAlert(
                             "Erreur",
-                            $"Une erreur s'est produite:\n{ex.Message}\n\nVérifiez que MasterRD.dll est présent dans le dossier de l'application.",
+                            $"Une erreur s'est produite:\n{ex.Message}",
                             "OK");
                     }
                 });
@@ -453,18 +443,14 @@ namespace Applicatio_de_gestion.ViewModels
             
             try
             {
-                if (_lecteurRfid == null)
+                // Connecter au lecteur si pas déjà connecté
+                if (!_rfidService.IsConnected)
                 {
-                    _lecteurRfid = new LecteurRfid { Port = 5, Baud = 19200 };
-                }
-
-                if (!_lecteurRfid.bConnectedDevice)
-                {
-                    int statusConnection = _lecteurRfid.connectionRs();
+                    bool connected = _rfidService.Connect(6, 19200);
                     
-                    if (statusConnection != 0)
+                    if (!connected)
                     {
-                        StatusMessage = $"❌ Erreur de connexion au lecteur";
+                        StatusMessage = "❌ Erreur de connexion au lecteur";
                         IsReading = false;
                         
                         await MainThread.InvokeOnMainThreadAsync(async () =>
@@ -485,14 +471,12 @@ namespace Applicatio_de_gestion.ViewModels
                 // Lecture de la carte
                 StatusMessage = "📖 Approchez la carte NFC du lecteur...";
                 
-                // Utiliser le vrai lecteur RFID
-                var result = await _lecteurRfid.GetCardID();
+                var result = await _rfidService.ReadCardAsync();
                 
                 if (result.Success)
                 {
                     user.UidCarte = result.CardId;
                     
-                    // Rafraîchir la liste pour mettre à jour l'affichage
                     FilterUsers();
                     
                     StatusMessage = "✅ Carte assignée avec succès!";
@@ -690,18 +674,14 @@ namespace Applicatio_de_gestion.ViewModels
             
             try
             {
-                if (_lecteurRfid == null)
+                // Connecter au lecteur si pas déjà connecté
+                if (!_rfidService.IsConnected)
                 {
-                    _lecteurRfid = new LecteurRfid { Port = 5, Baud = 19200 };
-                }
-
-                if (!_lecteurRfid.bConnectedDevice)
-                {
-                    int statusConnection = _lecteurRfid.connectionRs();
+                    bool connected = _rfidService.Connect(6, 19200);
                     
-                    if (statusConnection != 0)
+                    if (!connected)
                     {
-                        StatusMessageForEdit = $"❌ Erreur de connexion au lecteur (code: {statusConnection})";
+                        StatusMessageForEdit = "❌ Erreur de connexion au lecteur";
                         IsReadingForEdit = false;
                         
                         await MainThread.InvokeOnMainThreadAsync(async () =>
@@ -710,7 +690,7 @@ namespace Applicatio_de_gestion.ViewModels
                             {
                                 await Application.Current.MainPage.DisplayAlert(
                                     "Erreur de connexion",
-                                    $"Impossible de se connecter au lecteur RFID.\n\nCode d'erreur: {statusConnection}\n\nVérifiez:\n- Le lecteur est branché\n- Le port COM est correct (actuellement COM{_lecteurRfid.Port})\n- MasterRD.dll est présent",
+                                    "Impossible de se connecter au lecteur RFID.\n\nVérifiez:\n- Le lecteur est branché\n- Le port COM est correct (COM6)\n- MasterRD.dll est présent",
                                     "OK");
                             }
                         });
@@ -719,13 +699,13 @@ namespace Applicatio_de_gestion.ViewModels
                     }
                     
                     StatusMessageForEdit = "✅ Lecteur connecté";
-                    await Task.Delay(500); // Petite pause pour montrer le message
+                    await Task.Delay(500);
                 }
 
                 // Lecture de la carte
                 StatusMessageForEdit = "📖 Approchez la carte NFC du lecteur...";
                 
-                var result = await _lecteurRfid.GetCardID();
+                var result = await _rfidService.ReadCardAsync();
                 
                 if (result.Success)
                 {
@@ -747,7 +727,6 @@ namespace Applicatio_de_gestion.ViewModels
                 {
                     StatusMessageForEdit = $"⚠️ {result.ErrorMessage}";
                     
-                    // N'afficher une alerte que si ce n'est pas juste "carte absente"
                     if (result.StatusCode != 20)
                     {
                         await MainThread.InvokeOnMainThreadAsync(async () =>
@@ -775,7 +754,7 @@ namespace Applicatio_de_gestion.ViewModels
                     {
                         await Application.Current.MainPage.DisplayAlert(
                             "Erreur",
-                            $"Une erreur s'est produite:\n{ex.Message}\n\nVérifiez que MasterRD.dll est présent dans le dossier de l'application.",
+                            $"Une erreur s'est produite:\n{ex.Message}",
                             "OK");
                     }
                 });

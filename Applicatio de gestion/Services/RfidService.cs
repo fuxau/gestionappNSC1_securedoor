@@ -9,6 +9,7 @@ namespace Applicatio_de_gestion.Services
     public class RfidService : IRfidService
     {
         private readonly LecteurRfid _lecteur;
+        private readonly IMqttService _mqttService;
         private System.Timers.Timer? _pollingTimer;
         private bool _isPolling;
 
@@ -16,8 +17,9 @@ namespace Applicatio_de_gestion.Services
 
         public event EventHandler<RfidReadResult>? CardDetected;
 
-        public RfidService()
+        public RfidService(IMqttService mqttService)
         {
+            _mqttService = mqttService;
             _lecteur = new LecteurRfid
             {
                 Baud = 19200
@@ -41,7 +43,40 @@ namespace Applicatio_de_gestion.Services
 
         public async Task<RfidReadResult> ReadCardAsync()
         {
-            return await _lecteur.GetCardID();
+            var result = await _lecteur.GetCardID();
+            
+            // Publier sur MQTT si la lecture a réussi
+            if (result.Success && !string.IsNullOrEmpty(result.CardId))
+            {
+                _ = PublishToMqttAsync(result.CardId);
+            }
+            
+            return result;
+        }
+
+        /// <summary>
+        /// Publie l'UID de la carte sur MQTT
+        /// </summary>
+        private async Task PublishToMqttAsync(string cardUid)
+        {
+            try
+            {
+                string payload = $"BADGE:{cardUid}";
+                bool success = await _mqttService.PublishAsync("rfid/access", payload);
+                
+                if (success)
+                {
+                    System.Diagnostics.Debug.WriteLine($"[RfidService] UID publié sur MQTT: {cardUid}");
+                }
+                else
+                {
+                    System.Diagnostics.Debug.WriteLine($"[RfidService] Échec de la publication MQTT pour l'UID: {cardUid}");
+                }
+            }
+            catch (Exception ex)
+            {
+                System.Diagnostics.Debug.WriteLine($"[RfidService] Erreur lors de la publication MQTT: {ex.Message}");
+            }
         }
 
         /// <summary>
@@ -81,6 +116,9 @@ namespace Applicatio_de_gestion.Services
                 // Ne déclencher l'événement que si une carte est détectée avec succès
                 if (result.Success && !string.IsNullOrEmpty(result.CardId))
                 {
+                    // Publier sur MQTT
+                    _ = PublishToMqttAsync(result.CardId);
+                    
                     CardDetected?.Invoke(this, result);
                 }
             }

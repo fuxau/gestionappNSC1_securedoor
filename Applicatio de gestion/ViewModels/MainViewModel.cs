@@ -20,6 +20,7 @@ namespace Applicatio_de_gestion.ViewModels
             NavigateToDoorsCommand = new Command(async () => await NavigateToDoors());
             NavigateToUsersCommand = new Command(async () => await NavigateToUsers());
             TestConnectionCommand = new Command(async () => await TestApiConnection());
+            NavigateToMqttTestCommand = new Command(async () => await NavigateToMqttTest());
             
             InitializeData();
             
@@ -109,6 +110,7 @@ namespace Applicatio_de_gestion.ViewModels
         public ICommand NavigateToDoorsCommand { get; }
         public ICommand NavigateToUsersCommand { get; }
         public ICommand TestConnectionCommand { get; }
+        public ICommand NavigateToMqttTestCommand { get; }
 
         private async Task TestApiConnection()
         {
@@ -145,6 +147,12 @@ namespace Applicatio_de_gestion.ViewModels
         {
             // Navigation vers la page de gestion des utilisateurs
             await Shell.Current.GoToAsync("//users");
+        }
+
+        private async Task NavigateToMqttTest()
+        {
+            // Navigation vers la page de test MQTT
+            await Shell.Current.GoToAsync("//mqtttest");
         }
     }
 }

@@ -1,0 +1,35 @@
+﻿# Intégration MQTT
+
+Ce projet intègre la publication automatique des UIDs RFID via MQTT.
+
+## Configuration MQTT
+
+- **Broker**: 172.31.254.110
+- **Port**: 1883
+- **Topic**: rfid/access
+- **Format du payload**: `BADGE:<UID>` (sans espace)
+- **Connexion**: Automatique au démarrage de l'application
+
+## Fonctionnalités
+
+### Connexion automatique
+Le service MQTT se connecte automatiquement au broker au démarrage de l'application. Aucune action manuelle n'est nécessaire.
+
+### Publication automatique
+Chaque fois qu'une carte RFID est lue avec succès, son UID est automatiquement publié sur le topic MQTT `rfid/access`.
+
+### Service MQTT
+Le service `MqttService` gère la connexion au broker MQTT et la publication des messages.
+
+**Méthodes principales:**
+- `ConnectAsync(string brokerAddress, int port, string clientId)` - Connexion au broker (appelée automatiquement)
+- `PublishAsync(string topic, string message)` - Publication d'un message
+- `PublishRfidAccessAsync(string cardUid)` - Publication d'un UID RFID sur le topic rfid/access
+- `DisconnectAsync()` - Déconnexion du broker
+
+### Intégration RFID
+Le service `RfidService` a été mis à jour pour:
+1. Publier automatiquement chaque UID lu sur MQTT
+2. Maintenir la détection automatique des cartes (polling)
+3. Déclencher les événements `CardDetected` pour les autres composants
+4. Utiliser le format exact `BADGE:<UID>` sans espace

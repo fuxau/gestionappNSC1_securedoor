@@ -1,0 +1,377 @@
+{
+  "Version": 1,
+  "WorkspaceRootPath": "C:\\Users\\SLAB30\\source\\repos\\gestionappNSC1_securedoor\\",
+  "Documents": [
+    {
+      "AbsoluteMoniker": "D:0:0:{1EFF4505-9391-4817-9C56-C552ADC869AA}|Applicatio de gestion\\Applicatio de gestion.csproj|c:\\users\\slab30\\source\\repos\\gestionappnsc1_securedoor\\applicatio de gestion\\rfid\\lecteurrfid.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{1EFF4505-9391-4817-9C56-C552ADC869AA}|Applicatio de gestion\\Applicatio de gestion.csproj|solutionrelative:applicatio de gestion\\rfid\\lecteurrfid.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{1EFF4505-9391-4817-9C56-C552ADC869AA}|Applicatio de gestion\\Applicatio de gestion.csproj|c:\\users\\slab30\\source\\repos\\gestionappnsc1_securedoor\\applicatio de gestion\\rfid\\carte.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{1EFF4505-9391-4817-9C56-C552ADC869AA}|Applicatio de gestion\\Applicatio de gestion.csproj|solutionrelative:applicatio de gestion\\rfid\\carte.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{1EFF4505-9391-4817-9C56-C552ADC869AA}|Applicatio de gestion\\Applicatio de gestion.csproj|c:\\users\\slab30\\source\\repos\\gestionappnsc1_securedoor\\applicatio de gestion\\viewmodels\\cardsviewmodel.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{1EFF4505-9391-4817-9C56-C552ADC869AA}|Applicatio de gestion\\Applicatio de gestion.csproj|solutionrelative:applicatio de gestion\\viewmodels\\cardsviewmodel.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{1EFF4505-9391-4817-9C56-C552ADC869AA}|Applicatio de gestion\\Applicatio de gestion.csproj|c:\\users\\slab30\\source\\repos\\gestionappnsc1_securedoor\\applicatio de gestion\\views\\cardspage.xaml||{F11ACC28-31D1-4C80-A34B-F4E09D3D753C}",
+      "RelativeMoniker": "D:0:0:{1EFF4505-9391-4817-9C56-C552ADC869AA}|Applicatio de gestion\\Applicatio de gestion.csproj|solutionrelative:applicatio de gestion\\views\\cardspage.xaml||{F11ACC28-31D1-4C80-A34B-F4E09D3D753C}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{1EFF4505-9391-4817-9C56-C552ADC869AA}|Applicatio de gestion\\Applicatio de gestion.csproj|c:\\users\\slab30\\source\\repos\\gestionappnsc1_securedoor\\applicatio de gestion\\views\\cardspage.xaml.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{1EFF4505-9391-4817-9C56-C552ADC869AA}|Applicatio de gestion\\Applicatio de gestion.csproj|solutionrelative:applicatio de gestion\\views\\cardspage.xaml.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{1EFF4505-9391-4817-9C56-C552ADC869AA}|Applicatio de gestion\\Applicatio de gestion.csproj|c:\\users\\slab30\\source\\repos\\gestionappnsc1_securedoor\\applicatio de gestion\\viewmodels\\usersviewmodel.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{1EFF4505-9391-4817-9C56-C552ADC869AA}|Applicatio de gestion\\Applicatio de gestion.csproj|solutionrelative:applicatio de gestion\\viewmodels\\usersviewmodel.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{1EFF4505-9391-4817-9C56-C552ADC869AA}|Applicatio de gestion\\Applicatio de gestion.csproj|c:\\users\\slab30\\source\\repos\\gestionappnsc1_securedoor\\applicatio de gestion\\viewmodels\\rfidexampleviewmodel.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{1EFF4505-9391-4817-9C56-C552ADC869AA}|Applicatio de gestion\\Applicatio de gestion.csproj|solutionrelative:applicatio de gestion\\viewmodels\\rfidexampleviewmodel.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{1EFF4505-9391-4817-9C56-C552ADC869AA}|Applicatio de gestion\\Applicatio de gestion.csproj|c:\\users\\slab30\\source\\repos\\gestionappnsc1_securedoor\\applicatio de gestion\\interfaces\\imqttservice.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{1EFF4505-9391-4817-9C56-C552ADC869AA}|Applicatio de gestion\\Applicatio de gestion.csproj|solutionrelative:applicatio de gestion\\interfaces\\imqttservice.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{1EFF4505-9391-4817-9C56-C552ADC869AA}|Applicatio de gestion\\Applicatio de gestion.csproj|c:\\users\\slab30\\source\\repos\\gestionappnsc1_securedoor\\applicatio de gestion\\services\\mqttservice.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{1EFF4505-9391-4817-9C56-C552ADC869AA}|Applicatio de gestion\\Applicatio de gestion.csproj|solutionrelative:applicatio de gestion\\services\\mqttservice.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{1EFF4505-9391-4817-9C56-C552ADC869AA}|Applicatio de gestion\\Applicatio de gestion.csproj|c:\\users\\slab30\\source\\repos\\gestionappnsc1_securedoor\\applicatio de gestion\\mauiprogram.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{1EFF4505-9391-4817-9C56-C552ADC869AA}|Applicatio de gestion\\Applicatio de gestion.csproj|solutionrelative:applicatio de gestion\\mauiprogram.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{1EFF4505-9391-4817-9C56-C552ADC869AA}|Applicatio de gestion\\Applicatio de gestion.csproj|c:\\users\\slab30\\source\\repos\\gestionappnsc1_securedoor\\applicatio de gestion\\services\\rfidservice.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{1EFF4505-9391-4817-9C56-C552ADC869AA}|Applicatio de gestion\\Applicatio de gestion.csproj|solutionrelative:applicatio de gestion\\services\\rfidservice.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{1EFF4505-9391-4817-9C56-C552ADC869AA}|Applicatio de gestion\\Applicatio de gestion.csproj|c:\\users\\slab30\\source\\repos\\gestionappnsc1_securedoor\\applicatio de gestion\\rfid\\readme_mqtt.md||{EFC0BB08-EA7D-40C6-A696-C870411A895B}|",
+      "RelativeMoniker": "D:0:0:{1EFF4505-9391-4817-9C56-C552ADC869AA}|Applicatio de gestion\\Applicatio de gestion.csproj|solutionrelative:applicatio de gestion\\rfid\\readme_mqtt.md||{EFC0BB08-EA7D-40C6-A696-C870411A895B}|"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{1EFF4505-9391-4817-9C56-C552ADC869AA}|Applicatio de gestion\\Applicatio de gestion.csproj|c:\\users\\slab30\\source\\repos\\gestionappnsc1_securedoor\\applicatio de gestion\\viewmodels\\mqtttestviewmodel.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{1EFF4505-9391-4817-9C56-C552ADC869AA}|Applicatio de gestion\\Applicatio de gestion.csproj|solutionrelative:applicatio de gestion\\viewmodels\\mqtttestviewmodel.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{1EFF4505-9391-4817-9C56-C552ADC869AA}|Applicatio de gestion\\Applicatio de gestion.csproj|c:\\users\\slab30\\source\\repos\\gestionappnsc1_securedoor\\applicatio de gestion\\views\\mqtttestpage.xaml||{FA3CD31E-987B-443A-9B81-186104E8DAC1}|",
+      "RelativeMoniker": "D:0:0:{1EFF4505-9391-4817-9C56-C552ADC869AA}|Applicatio de gestion\\Applicatio de gestion.csproj|solutionrelative:applicatio de gestion\\views\\mqtttestpage.xaml||{FA3CD31E-987B-443A-9B81-186104E8DAC1}|"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{1EFF4505-9391-4817-9C56-C552ADC869AA}|Applicatio de gestion\\Applicatio de gestion.csproj|c:\\users\\slab30\\source\\repos\\gestionappnsc1_securedoor\\applicatio de gestion\\views\\mqtttestpage.xaml.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{1EFF4505-9391-4817-9C56-C552ADC869AA}|Applicatio de gestion\\Applicatio de gestion.csproj|solutionrelative:applicatio de gestion\\views\\mqtttestpage.xaml.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{1EFF4505-9391-4817-9C56-C552ADC869AA}|Applicatio de gestion\\Applicatio de gestion.csproj|c:\\users\\slab30\\source\\repos\\gestionappnsc1_securedoor\\applicatio de gestion\\viewmodels\\mainviewmodel.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{1EFF4505-9391-4817-9C56-C552ADC869AA}|Applicatio de gestion\\Applicatio de gestion.csproj|solutionrelative:applicatio de gestion\\viewmodels\\mainviewmodel.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{1EFF4505-9391-4817-9C56-C552ADC869AA}|Applicatio de gestion\\Applicatio de gestion.csproj|c:\\users\\slab30\\source\\repos\\gestionappnsc1_securedoor\\applicatio de gestion\\mainpage.xaml||{F11ACC28-31D1-4C80-A34B-F4E09D3D753C}",
+      "RelativeMoniker": "D:0:0:{1EFF4505-9391-4817-9C56-C552ADC869AA}|Applicatio de gestion\\Applicatio de gestion.csproj|solutionrelative:applicatio de gestion\\mainpage.xaml||{F11ACC28-31D1-4C80-A34B-F4E09D3D753C}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{1EFF4505-9391-4817-9C56-C552ADC869AA}|Applicatio de gestion\\Applicatio de gestion.csproj|c:\\users\\slab30\\source\\repos\\gestionappnsc1_securedoor\\applicatio de gestion\\appshell.xaml||{F11ACC28-31D1-4C80-A34B-F4E09D3D753C}",
+      "RelativeMoniker": "D:0:0:{1EFF4505-9391-4817-9C56-C552ADC869AA}|Applicatio de gestion\\Applicatio de gestion.csproj|solutionrelative:applicatio de gestion\\appshell.xaml||{F11ACC28-31D1-4C80-A34B-F4E09D3D753C}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{1EFF4505-9391-4817-9C56-C552ADC869AA}|Applicatio de gestion\\Applicatio de gestion.csproj|c:\\users\\slab30\\source\\repos\\gestionappnsc1_securedoor\\applicatio de gestion\\rfid\\troubleshooting_mqtt.md||{EFC0BB08-EA7D-40C6-A696-C870411A895B}|",
+      "RelativeMoniker": "D:0:0:{1EFF4505-9391-4817-9C56-C552ADC869AA}|Applicatio de gestion\\Applicatio de gestion.csproj|solutionrelative:applicatio de gestion\\rfid\\troubleshooting_mqtt.md||{EFC0BB08-EA7D-40C6-A696-C870411A895B}|"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{1EFF4505-9391-4817-9C56-C552ADC869AA}|Applicatio de gestion\\Applicatio de gestion.csproj|c:\\users\\slab30\\source\\repos\\gestionappnsc1_securedoor\\applicatio de gestion\\rfid\\changelog_mqtt.md||{EFC0BB08-EA7D-40C6-A696-C870411A895B}|",
+      "RelativeMoniker": "D:0:0:{1EFF4505-9391-4817-9C56-C552ADC869AA}|Applicatio de gestion\\Applicatio de gestion.csproj|solutionrelative:applicatio de gestion\\rfid\\changelog_mqtt.md||{EFC0BB08-EA7D-40C6-A696-C870411A895B}|"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{1EFF4505-9391-4817-9C56-C552ADC869AA}|Applicatio de gestion\\Applicatio de gestion.csproj|c:\\users\\slab30\\source\\repos\\gestionappnsc1_securedoor\\applicatio de gestion\\rfid\\fix_usersviewmodel_mqtt.md||{EFC0BB08-EA7D-40C6-A696-C870411A895B}|",
+      "RelativeMoniker": "D:0:0:{1EFF4505-9391-4817-9C56-C552ADC869AA}|Applicatio de gestion\\Applicatio de gestion.csproj|solutionrelative:applicatio de gestion\\rfid\\fix_usersviewmodel_mqtt.md||{EFC0BB08-EA7D-40C6-A696-C870411A895B}|"
+    }
+  ],
+  "DocumentGroupContainers": [
+    {
+      "Orientation": 0,
+      "VerticalTabListWidth": 256,
+      "DocumentGroups": [
+        {
+          "DockedWidth": 200,
+          "SelectedChildIndex": 5,
+          "Children": [
+            {
+              "$type": "Document",
+              "DocumentIndex": 20,
+              "Title": "FIX_USERSVIEWMODEL_MQTT.md",
+              "DocumentMoniker": "C:\\Users\\SLAB30\\source\\repos\\gestionappNSC1_securedoor\\Applicatio de gestion\\RFID\\FIX_USERSVIEWMODEL_MQTT.md",
+              "RelativeDocumentMoniker": "Applicatio de gestion\\RFID\\FIX_USERSVIEWMODEL_MQTT.md",
+              "ToolTip": "C:\\Users\\SLAB30\\source\\repos\\gestionappNSC1_securedoor\\Applicatio de gestion\\RFID\\FIX_USERSVIEWMODEL_MQTT.md",
+              "RelativeToolTip": "Applicatio de gestion\\RFID\\FIX_USERSVIEWMODEL_MQTT.md",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAKUAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.001818|",
+              "WhenOpened": "2026-02-06T14:53:51.204Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 15,
+              "Title": "MainViewModel.cs",
+              "DocumentMoniker": "C:\\Users\\SLAB30\\source\\repos\\gestionappNSC1_securedoor\\Applicatio de gestion\\ViewModels\\MainViewModel.cs",
+              "RelativeDocumentMoniker": "Applicatio de gestion\\ViewModels\\MainViewModel.cs",
+              "ToolTip": "C:\\Users\\SLAB30\\source\\repos\\gestionappNSC1_securedoor\\Applicatio de gestion\\ViewModels\\MainViewModel.cs",
+              "RelativeToolTip": "Applicatio de gestion\\ViewModels\\MainViewModel.cs",
+              "ViewState": "AgIAAJkAAAAAAAAAAIBZwAAAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-02-06T14:37:55.077Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 14,
+              "Title": "MqttTestPage.xaml.cs",
+              "DocumentMoniker": "C:\\Users\\SLAB30\\source\\repos\\gestionappNSC1_securedoor\\Applicatio de gestion\\Views\\MqttTestPage.xaml.cs",
+              "RelativeDocumentMoniker": "Applicatio de gestion\\Views\\MqttTestPage.xaml.cs",
+              "ToolTip": "C:\\Users\\SLAB30\\source\\repos\\gestionappNSC1_securedoor\\Applicatio de gestion\\Views\\MqttTestPage.xaml.cs",
+              "RelativeToolTip": "Applicatio de gestion\\Views\\MqttTestPage.xaml.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAwAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-02-06T14:37:25.556Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 13,
+              "Title": "MqttTestPage.xaml",
+              "DocumentMoniker": "C:\\Users\\SLAB30\\source\\repos\\gestionappNSC1_securedoor\\Applicatio de gestion\\Views\\MqttTestPage.xaml",
+              "RelativeDocumentMoniker": "Applicatio de gestion\\Views\\MqttTestPage.xaml",
+              "ToolTip": "C:\\Users\\SLAB30\\source\\repos\\gestionappNSC1_securedoor\\Applicatio de gestion\\Views\\MqttTestPage.xaml",
+              "RelativeToolTip": "Applicatio de gestion\\Views\\MqttTestPage.xaml",
+              "ViewState": "AgIAAHwAAAAAAAAAAABBwH0AAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.003549|",
+              "WhenOpened": "2026-02-06T14:37:20.619Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 12,
+              "Title": "MqttTestViewModel.cs",
+              "DocumentMoniker": "C:\\Users\\SLAB30\\source\\repos\\gestionappNSC1_securedoor\\Applicatio de gestion\\ViewModels\\MqttTestViewModel.cs",
+              "RelativeDocumentMoniker": "Applicatio de gestion\\ViewModels\\MqttTestViewModel.cs",
+              "ToolTip": "C:\\Users\\SLAB30\\source\\repos\\gestionappNSC1_securedoor\\Applicatio de gestion\\ViewModels\\MqttTestViewModel.cs",
+              "RelativeToolTip": "Applicatio de gestion\\ViewModels\\MqttTestViewModel.cs",
+              "ViewState": "AgIAACIBAAAAAAAAAABBwCMBAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-02-06T14:37:05.006Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 0,
+              "Title": "LecteurRfid.cs",
+              "DocumentMoniker": "C:\\Users\\SLAB30\\source\\repos\\gestionappNSC1_securedoor\\Applicatio de gestion\\RFID\\LecteurRfid.cs",
+              "RelativeDocumentMoniker": "Applicatio de gestion\\RFID\\LecteurRfid.cs",
+              "ToolTip": "C:\\Users\\SLAB30\\source\\repos\\gestionappNSC1_securedoor\\Applicatio de gestion\\RFID\\LecteurRfid.cs",
+              "RelativeToolTip": "Applicatio de gestion\\RFID\\LecteurRfid.cs",
+              "ViewState": "AgIAADEAAAAAAAAAAAAkwEEAAAAYAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-02-06T14:12:45.769Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 19,
+              "Title": "CHANGELOG_MQTT.md",
+              "DocumentMoniker": "C:\\Users\\SLAB30\\source\\repos\\gestionappNSC1_securedoor\\Applicatio de gestion\\RFID\\CHANGELOG_MQTT.md",
+              "RelativeDocumentMoniker": "Applicatio de gestion\\RFID\\CHANGELOG_MQTT.md",
+              "ToolTip": "C:\\Users\\SLAB30\\source\\repos\\gestionappNSC1_securedoor\\Applicatio de gestion\\RFID\\CHANGELOG_MQTT.md",
+              "RelativeToolTip": "Applicatio de gestion\\RFID\\CHANGELOG_MQTT.md",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAH0AAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.001818|",
+              "WhenOpened": "2026-02-06T14:48:01.413Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 16,
+              "Title": "MainPage.xaml",
+              "DocumentMoniker": "C:\\Users\\SLAB30\\source\\repos\\gestionappNSC1_securedoor\\Applicatio de gestion\\MainPage.xaml",
+              "RelativeDocumentMoniker": "Applicatio de gestion\\MainPage.xaml",
+              "ToolTip": "C:\\Users\\SLAB30\\source\\repos\\gestionappNSC1_securedoor\\Applicatio de gestion\\MainPage.xaml",
+              "RelativeToolTip": "Applicatio de gestion\\MainPage.xaml",
+              "ViewState": "AgIAAMoBAAAAAAAAAIBJwAAAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.003549|",
+              "WhenOpened": "2026-02-06T14:38:08.661Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 18,
+              "Title": "TROUBLESHOOTING_MQTT.md",
+              "DocumentMoniker": "C:\\Users\\SLAB30\\source\\repos\\gestionappNSC1_securedoor\\Applicatio de gestion\\RFID\\TROUBLESHOOTING_MQTT.md",
+              "RelativeDocumentMoniker": "Applicatio de gestion\\RFID\\TROUBLESHOOTING_MQTT.md",
+              "ToolTip": "C:\\Users\\SLAB30\\source\\repos\\gestionappNSC1_securedoor\\Applicatio de gestion\\RFID\\TROUBLESHOOTING_MQTT.md",
+              "RelativeToolTip": "Applicatio de gestion\\RFID\\TROUBLESHOOTING_MQTT.md",
+              "ViewState": "AgIAABABAAAAAAAAAIBJwBIBAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.001818|",
+              "WhenOpened": "2026-02-06T14:39:25.203Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 17,
+              "Title": "AppShell.xaml",
+              "DocumentMoniker": "C:\\Users\\SLAB30\\source\\repos\\gestionappNSC1_securedoor\\Applicatio de gestion\\AppShell.xaml",
+              "RelativeDocumentMoniker": "Applicatio de gestion\\AppShell.xaml",
+              "ToolTip": "C:\\Users\\SLAB30\\source\\repos\\gestionappNSC1_securedoor\\Applicatio de gestion\\AppShell.xaml",
+              "RelativeToolTip": "Applicatio de gestion\\AppShell.xaml",
+              "ViewState": "AgIAACkAAAAAAAAAAIBJwAAAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.003549|",
+              "WhenOpened": "2026-02-06T14:38:30.549Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 3,
+              "Title": "CardsPage.xaml",
+              "DocumentMoniker": "C:\\Users\\SLAB30\\source\\repos\\gestionappNSC1_securedoor\\Applicatio de gestion\\Views\\CardsPage.xaml",
+              "RelativeDocumentMoniker": "Applicatio de gestion\\Views\\CardsPage.xaml",
+              "ToolTip": "C:\\Users\\SLAB30\\source\\repos\\gestionappNSC1_securedoor\\Applicatio de gestion\\Views\\CardsPage.xaml",
+              "RelativeToolTip": "Applicatio de gestion\\Views\\CardsPage.xaml",
+              "ViewState": "AgIAAF0AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.003549|",
+              "WhenOpened": "2026-02-06T14:14:02.804Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 7,
+              "Title": "IMqttService.cs",
+              "DocumentMoniker": "C:\\Users\\SLAB30\\source\\repos\\gestionappNSC1_securedoor\\Applicatio de gestion\\Interfaces\\IMqttService.cs",
+              "RelativeDocumentMoniker": "Applicatio de gestion\\Interfaces\\IMqttService.cs",
+              "ToolTip": "C:\\Users\\SLAB30\\source\\repos\\gestionappNSC1_securedoor\\Applicatio de gestion\\Interfaces\\IMqttService.cs",
+              "RelativeToolTip": "Applicatio de gestion\\Interfaces\\IMqttService.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-02-06T14:29:12.832Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 8,
+              "Title": "MqttService.cs",
+              "DocumentMoniker": "C:\\Users\\SLAB30\\source\\repos\\gestionappNSC1_securedoor\\Applicatio de gestion\\Services\\MqttService.cs",
+              "RelativeDocumentMoniker": "Applicatio de gestion\\Services\\MqttService.cs",
+              "ToolTip": "C:\\Users\\SLAB30\\source\\repos\\gestionappNSC1_securedoor\\Applicatio de gestion\\Services\\MqttService.cs",
+              "RelativeToolTip": "Applicatio de gestion\\Services\\MqttService.cs",
+              "ViewState": "AgIAAPoAAAAAAAAAAABBwPsAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-02-06T14:29:44.764Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 9,
+              "Title": "MauiProgram.cs",
+              "DocumentMoniker": "C:\\Users\\SLAB30\\source\\repos\\gestionappNSC1_securedoor\\Applicatio de gestion\\MauiProgram.cs",
+              "RelativeDocumentMoniker": "Applicatio de gestion\\MauiProgram.cs",
+              "ToolTip": "C:\\Users\\SLAB30\\source\\repos\\gestionappNSC1_securedoor\\Applicatio de gestion\\MauiProgram.cs",
+              "RelativeToolTip": "Applicatio de gestion\\MauiProgram.cs",
+              "ViewState": "AgIAAD8AAAAAAAAAAABRwAAAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-02-06T14:29:54.998Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 10,
+              "Title": "RfidService.cs",
+              "DocumentMoniker": "C:\\Users\\SLAB30\\source\\repos\\gestionappNSC1_securedoor\\Applicatio de gestion\\Services\\RfidService.cs",
+              "RelativeDocumentMoniker": "Applicatio de gestion\\Services\\RfidService.cs",
+              "ToolTip": "C:\\Users\\SLAB30\\source\\repos\\gestionappNSC1_securedoor\\Applicatio de gestion\\Services\\RfidService.cs",
+              "RelativeToolTip": "Applicatio de gestion\\Services\\RfidService.cs",
+              "ViewState": "AgIAAIcAAAAAAAAAAABBwAAAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-02-06T14:30:13.475Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 11,
+              "Title": "README_MQTT.md",
+              "DocumentMoniker": "C:\\Users\\SLAB30\\source\\repos\\gestionappNSC1_securedoor\\Applicatio de gestion\\RFID\\README_MQTT.md",
+              "RelativeDocumentMoniker": "Applicatio de gestion\\RFID\\README_MQTT.md",
+              "ToolTip": "C:\\Users\\SLAB30\\source\\repos\\gestionappNSC1_securedoor\\Applicatio de gestion\\RFID\\README_MQTT.md",
+              "RelativeToolTip": "Applicatio de gestion\\RFID\\README_MQTT.md",
+              "ViewState": "AgIAAF8AAAAAAAAAAIBJwGEAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.001818|",
+              "WhenOpened": "2026-02-06T14:30:36.396Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 4,
+              "Title": "CardsPage.xaml.cs",
+              "DocumentMoniker": "C:\\Users\\SLAB30\\source\\repos\\gestionappNSC1_securedoor\\Applicatio de gestion\\Views\\CardsPage.xaml.cs",
+              "RelativeDocumentMoniker": "Applicatio de gestion\\Views\\CardsPage.xaml.cs",
+              "ToolTip": "C:\\Users\\SLAB30\\source\\repos\\gestionappNSC1_securedoor\\Applicatio de gestion\\Views\\CardsPage.xaml.cs",
+              "RelativeToolTip": "Applicatio de gestion\\Views\\CardsPage.xaml.cs",
+              "ViewState": "AgIAAAMAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-02-06T14:14:23.58Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 2,
+              "Title": "CardsViewModel.cs",
+              "DocumentMoniker": "C:\\Users\\SLAB30\\source\\repos\\gestionappNSC1_securedoor\\Applicatio de gestion\\ViewModels\\CardsViewModel.cs",
+              "RelativeDocumentMoniker": "Applicatio de gestion\\ViewModels\\CardsViewModel.cs",
+              "ToolTip": "C:\\Users\\SLAB30\\source\\repos\\gestionappNSC1_securedoor\\Applicatio de gestion\\ViewModels\\CardsViewModel.cs",
+              "RelativeToolTip": "Applicatio de gestion\\ViewModels\\CardsViewModel.cs",
+              "ViewState": "AgIAAHUAAAAAAAAAAAAiwAAAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-02-06T14:14:46.349Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 5,
+              "Title": "UsersViewModel.cs",
+              "DocumentMoniker": "C:\\Users\\SLAB30\\source\\repos\\gestionappNSC1_securedoor\\Applicatio de gestion\\ViewModels\\UsersViewModel.cs",
+              "RelativeDocumentMoniker": "Applicatio de gestion\\ViewModels\\UsersViewModel.cs",
+              "ToolTip": "C:\\Users\\SLAB30\\source\\repos\\gestionappNSC1_securedoor\\Applicatio de gestion\\ViewModels\\UsersViewModel.cs",
+              "RelativeToolTip": "Applicatio de gestion\\ViewModels\\UsersViewModel.cs",
+              "ViewState": "AgIAAPsCAAAAAAAAAIBZwAAAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-02-06T14:21:18.223Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 6,
+              "Title": "RfidExampleViewModel.cs",
+              "DocumentMoniker": "C:\\Users\\SLAB30\\source\\repos\\gestionappNSC1_securedoor\\Applicatio de gestion\\ViewModels\\RfidExampleViewModel.cs",
+              "RelativeDocumentMoniker": "Applicatio de gestion\\ViewModels\\RfidExampleViewModel.cs",
+              "ToolTip": "C:\\Users\\SLAB30\\source\\repos\\gestionappNSC1_securedoor\\Applicatio de gestion\\ViewModels\\RfidExampleViewModel.cs",
+              "RelativeToolTip": "Applicatio de gestion\\ViewModels\\RfidExampleViewModel.cs",
+              "ViewState": "AgIAAAEBAAAAAAAAAABBwAAAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-02-06T14:21:56.732Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 1,
+              "Title": "Carte.cs",
+              "DocumentMoniker": "C:\\Users\\SLAB30\\source\\repos\\gestionappNSC1_securedoor\\Applicatio de gestion\\RFID\\Carte.cs",
+              "RelativeDocumentMoniker": "Applicatio de gestion\\RFID\\Carte.cs",
+              "ToolTip": "C:\\Users\\SLAB30\\source\\repos\\gestionappNSC1_securedoor\\Applicatio de gestion\\RFID\\Carte.cs",
+              "RelativeToolTip": "Applicatio de gestion\\RFID\\Carte.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-02-06T14:12:41.129Z",
+              "EditorCaption": ""
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

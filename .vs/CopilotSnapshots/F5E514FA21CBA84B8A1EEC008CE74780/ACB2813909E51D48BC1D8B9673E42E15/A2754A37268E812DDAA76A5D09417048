@@ -1,0 +1,39 @@
+﻿<?xml version="1.0" encoding="UTF-8" ?>
+<Shell
+    x:Class="Applicatio_de_gestion.AppShell"
+    xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+    xmlns:local="clr-namespace:Applicatio_de_gestion"
+    xmlns:views="clr-namespace:Applicatio_de_gestion.Views"
+    Shell.FlyoutBehavior="Flyout"
+    Title="Gestion NFC">
+
+    <FlyoutItem Title="Tableau de Bord" Icon="home.png">
+        <ShellContent
+            Title="Accueil"
+            ContentTemplate="{DataTemplate local:MainPage}"
+            Route="MainPage" />
+    </FlyoutItem>
+
+    <FlyoutItem Title="Gestion" Icon="settings.png">
+        <ShellContent
+            Title="Utilisateurs"
+            ContentTemplate="{DataTemplate views:UsersPage}"
+            Route="users" />
+    </FlyoutItem>
+
+    <FlyoutItem Title="Surveillance" Icon="monitor.png">
+        <ShellContent
+            Title="État des Portes"
+            ContentTemplate="{DataTemplate views:DoorsPage}"
+            Route="doors" />
+    </FlyoutItem>
+
+    <FlyoutItem Title="Débogage" Icon="settings.png">
+        <ShellContent
+            Title="Logs"
+            ContentTemplate="{DataTemplate views:LogsPage}"
+            Route="logs" />
+    </FlyoutItem>
+
+</Shell>

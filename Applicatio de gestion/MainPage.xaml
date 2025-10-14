@@ -412,6 +412,45 @@
                                    VerticalOptions="Center" />
                         </Grid>
                     </Grid>
+
+                    <!-- Bouton Test MQTT -->
+                    <Grid HeightRequest="85">
+                        <Grid.GestureRecognizers>
+                            <TapGestureRecognizer Command="{Binding NavigateToMqttTestCommand}" />
+                        </Grid.GestureRecognizers>
+                        <Grid Padding="20,0" ColumnSpacing="15">
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="Auto" />
+                                <ColumnDefinition Width="*" />
+                                <ColumnDefinition Width="Auto" />
+                            </Grid.ColumnDefinitions>
+                            
+                            <Label Text="🔌" 
+                                   FontSize="26"
+                                   Grid.Column="0"
+                                   VerticalOptions="Center"
+                                   Margin="0,0,0,0" />
+                            
+                            <StackLayout Grid.Column="1" 
+                                        VerticalOptions="Center"
+                                        Spacing="4">
+                                <Label Text="Test MQTT" 
+                                       FontSize="17" 
+                                       FontAttributes="Bold"
+                                       TextColor="#FFFFFF" />
+                                <Label Text="Tester la connexion et publication MQTT" 
+                                       FontSize="13" 
+                                       TextColor="#8B92A8" />
+                            </StackLayout>
+                            
+                            <Label Grid.Column="2" 
+                                   Text="›" 
+                                   FontSize="32"
+                                   TextColor="#FFFFFF"
+                                   Opacity="0.4"
+                                   VerticalOptions="Center" />
+                        </Grid>
+                    </Grid>
                 </StackLayout>
             </StackLayout>
         </Grid>

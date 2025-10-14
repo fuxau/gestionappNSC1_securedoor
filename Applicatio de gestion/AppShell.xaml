@@ -34,6 +34,10 @@
             Title="Logs"
             ContentTemplate="{DataTemplate views:LogsPage}"
             Route="logs" />
+        <ShellContent
+            Title="Test MQTT"
+            ContentTemplate="{DataTemplate views:MqttTestPage}"
+            Route="mqtttest" />
     </FlyoutItem>
 
 </Shell>

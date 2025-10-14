@@ -1,0 +1,125 @@
+﻿<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="Applicatio_de_gestion.Views.MqttTestPage"
+             xmlns:viewmodel="clr-namespace:Applicatio_de_gestion.ViewModels"
+             x:DataType="viewmodel:MqttTestViewModel"
+             Title="{Binding Title}">
+
+    <ScrollView>
+        <VerticalStackLayout Padding="20" Spacing="10">
+            
+            <!-- En-tête -->
+            <Label Text="Test de connexion MQTT" 
+                   FontSize="24" 
+                   FontAttributes="Bold"
+                   HorizontalOptions="Center"
+                   Margin="0,0,0,20"/>
+
+            <!-- Configuration du Broker -->
+            <Border StrokeThickness="1" 
+                    Stroke="{StaticResource Gray300}"
+                    Background="{StaticResource Gray100}"
+                    Padding="15"
+                    Margin="0,0,0,10">
+                <VerticalStackLayout Spacing="10">
+                    <Label Text="Configuration du Broker" 
+                           FontSize="18" 
+                           FontAttributes="Bold"/>
+                    
+                    <Label Text="Adresse du Broker:"/>
+                    <Entry Text="{Binding BrokerAddress}" 
+                           Placeholder="172.31.254.110"
+                           IsEnabled="{Binding IsConnected, Converter={StaticResource InvertedBoolConverter}}"/>
+                    
+                    <Label Text="Port:"/>
+                    <Entry Text="{Binding BrokerPort}" 
+                           Keyboard="Numeric"
+                           Placeholder="1883"
+                           IsEnabled="{Binding IsConnected, Converter={StaticResource InvertedBoolConverter}}"/>
+                    
+                    <Label Text="Client ID:"/>
+                    <Entry Text="{Binding ClientId}" 
+                           Placeholder="MAUITestClient"
+                           IsEnabled="{Binding IsConnected, Converter={StaticResource InvertedBoolConverter}}"/>
+                </VerticalStackLayout>
+            </Border>
+
+            <!-- Boutons de connexion -->
+            <Grid ColumnDefinitions="*,*" ColumnSpacing="10" Margin="0,10">
+                <Button Text="Connecter" 
+                        Command="{Binding ConnectCommand}"
+                        IsEnabled="{Binding IsConnected, Converter={StaticResource InvertedBoolConverter}}"
+                        BackgroundColor="{StaticResource Primary}"
+                        Grid.Column="0"/>
+                
+                <Button Text="Déconnecter" 
+                        Command="{Binding DisconnectCommand}"
+                        IsEnabled="{Binding IsConnected}"
+                        BackgroundColor="{StaticResource Tertiary}"
+                        Grid.Column="1"/>
+            </Grid>
+
+            <!-- Statut -->
+            <Border StrokeThickness="2" 
+                    Stroke="{StaticResource Primary}"
+                    Background="{StaticResource Gray100}"
+                    Padding="10"
+                    Margin="0,10">
+                <Label Text="{Binding StatusMessage}" 
+                       FontSize="16"
+                       FontAttributes="Bold"
+                       HorizontalTextAlignment="Center"/>
+            </Border>
+
+            <!-- Test de publication -->
+            <Border StrokeThickness="1" 
+                    Stroke="{StaticResource Gray300}"
+                    Background="{StaticResource Gray100}"
+                    Padding="15"
+                    Margin="0,10,0,10">
+                <VerticalStackLayout Spacing="10">
+                    <Label Text="Publication de message" 
+                           FontSize="18" 
+                           FontAttributes="Bold"/>
+                    
+                    <Label Text="Topic:"/>
+                    <Entry Text="{Binding Topic}" 
+                           Placeholder="rfid/access"/>
+                    
+                    <Label Text="Message:"/>
+                    <Entry Text="{Binding Message}" 
+                           Placeholder="BADGE : TEST123456"/>
+                    
+                    <Button Text="Publier le message" 
+                            Command="{Binding PublishTestCommand}"
+                            IsEnabled="{Binding IsConnected}"
+                            BackgroundColor="{StaticResource Success}"/>
+                    
+                    <Button Text="Publier un UID RFID de test" 
+                            Command="{Binding PublishRfidCommand}"
+                            IsEnabled="{Binding IsConnected}"
+                            BackgroundColor="{StaticResource Info}"
+                            Margin="0,10,0,0"/>
+                </VerticalStackLayout>
+            </Border>
+
+            <!-- Logs -->
+            <Border StrokeThickness="1" 
+                    Stroke="{StaticResource Gray300}"
+                    Background="{StaticResource Gray950}"
+                    Padding="10"
+                    Margin="0,10,0,10"
+                    HeightRequest="300">
+                <ScrollView>
+                    <Label Text="{Binding Logs}" 
+                           TextColor="LightGreen"
+                           FontFamily="Courier New"
+                           FontSize="12"
+                           LineBreakMode="WordWrap"/>
+                </ScrollView>
+            </Border>
+
+        </VerticalStackLayout>
+    </ScrollView>
+</ContentPage>

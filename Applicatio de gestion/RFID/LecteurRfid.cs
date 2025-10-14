@@ -65,7 +65,7 @@ namespace Applicatio_de_gestion.RFID
             bConnectedDevice = false;
             baud = 19200;
             // Initialisez le port RFID ici, par exemple : port = <votre_port>;
-            port = 5;
+            port = 6;
         }
 
         public int connectionRs()

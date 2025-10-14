@@ -18,6 +18,9 @@
             <converters:BoolToToggleColorConverter x:Key="BoolToToggleColorConverter" />
             <converters:FirstLetterConverter x:Key="FirstLetterConverter" />
             <converters:NullToColorConverter x:Key="NullToColorConverter" />
+            <converters:BoolToConnectionColorConverter x:Key="BoolToConnectionColorConverter" />
+            <converters:BoolToConnectionBgConverter x:Key="BoolToConnectionBgConverter" />
+            <converters:BoolToConnectionIconConverter x:Key="BoolToConnectionIconConverter" />
         </ResourceDictionary>
     </Application.Resources>
 </Application>

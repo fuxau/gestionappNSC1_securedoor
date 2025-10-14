@@ -41,18 +41,22 @@ public static class MauiProgram
         
         // Enregistrement des services
         builder.Services.AddSingleton<PersonneService>();
+        builder.Services.AddSingleton<IMqttService, MqttService>();
+        builder.Services.AddSingleton<IRfidService, RfidService>();
         
         // Enregistrement des ViewModels
         builder.Services.AddTransient<MainViewModel>();
         builder.Services.AddTransient<UsersViewModel>();
         builder.Services.AddTransient<CardsViewModel>();
         builder.Services.AddTransient<DoorsViewModel>();
+        builder.Services.AddTransient<MqttTestViewModel>();
         
         // Enregistrement des Pages
         builder.Services.AddTransient<MainPage>();
         builder.Services.AddTransient<Views.UsersPage>();
         builder.Services.AddTransient<Views.CardsPage>();
         builder.Services.AddTransient<Views.DoorsPage>();
+        builder.Services.AddTransient<Views.MqttTestPage>();
 
 #if DEBUG
         builder.Logging.AddDebug();

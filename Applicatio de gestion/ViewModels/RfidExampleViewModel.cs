@@ -65,7 +65,7 @@ namespace Applicatio_de_gestion.ViewModels
             set => SetProperty(ref _statusMessage, value);
         }
 
-        private int _comPort = 1;
+        private int _comPort = 6;
         public int ComPort
         {
             get => _comPort;
